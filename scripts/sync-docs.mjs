@@ -11,7 +11,7 @@ const sourceExtension = /\.(?:[cm]?js|jsx|tsx?|css|json|sql|toml)$/;
 const scopes = {
   "FRONTEND.md": ["apps/web/app", "apps/web/ui", "apps/web/lib", "apps/web/next.config.ts", "apps/web/package.json"],
   "BACKEND.md": ["apps/web/server", "apps/web/lib", "apps/web/proxy.ts", "apps/worker", "supabase/migrations",
-    "supabase/config.toml", "supabase/seed.sql", "scripts/configure-local.mjs", "scripts/sql"],
+    "supabase/config.toml", "supabase/supabase.lock", "supabase/seed.sql", "scripts/configure-local.mjs", "scripts/sql"],
 };
 
 function sourceFiles(relativePath) {

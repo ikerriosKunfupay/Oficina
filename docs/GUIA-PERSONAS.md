@@ -12,19 +12,23 @@ Oficina es un panel donde puedes encargar un borrador, seguir el trabajo de tres
 
 ## Desarrollo local
 
-El trabajo previsto se hace en localhost sin Docker. La adaptación a Supabase nativo todavía está pendiente. El arranque anterior usa `supabase start` en modo contenedores. El [script de configuración](../scripts/configure-local.mjs) lee el entorno de un Supabase local en `127.0.0.1:55421`.
+Oficina arranca en localhost con Supabase nativo. Necesitas Node 22.18 o posterior, pnpm 9.15.9 y un sistema compatible con el runtime nativo, como macOS 14 o posterior con Apple silicon o Linux compatible. El repositorio instala su propia versión de la CLI. [Requisitos del runtime nativo de Supabase](https://supabase.com/docs/guides/local-development/docker-and-native-runtimes)
 
-El repositorio usa Node 22.18 o posterior y pnpm 9.15.9. Con el Supabase local disponible, instala y arranca desde la raíz.
+Instala y arranca desde la raíz.
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm local:configure
+pnpm local:start
 pnpm dev
 ```
 
+En el primer arranque, la CLI descarga los binarios de Supabase, aplica las migraciones y carga las oficinas ficticias. `pnpm local:start` configura las dos aplicaciones con los puertos locales que asigna Supabase. `pnpm dev` arranca la web y el worker.
+
+Para apagar Oficina, termina `pnpm dev` con Ctrl+C y ejecuta `pnpm local:stop`. La base de datos se conserva al volver a arrancar en la misma rama. Cada rama tiene su propia instancia local.
+
 El worker usa un proveedor simulado por defecto. Para una prueba con OpenAI y datos ficticios, define `OFICINA_AI_PROVIDER=openai`, `OPENAI_API_KEY` y `OPENAI_MODEL` en `apps/worker/.env.openai` y reinicia el worker. Los archivos `.env.*` con credenciales quedan fuera de GitHub.
 
-Si aparece «Falta la configuración de Supabase», comprueba que la API local esté disponible y vuelve a ejecutar `pnpm local:configure`.
+Si aparece «Falta la configuración de Supabase», ejecuta `pnpm local:start` antes de `pnpm dev`. Puedes regenerar la configuración de una instancia en marcha con `pnpm local:configure`.
 
 ## Colaborar y verificar
 

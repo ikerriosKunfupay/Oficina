@@ -33,7 +33,7 @@ flowchart LR
 
 ## Estado actual
 
-El producto incluye inicio de sesión, plano y panel móvil, motes, historial por fecha, traspaso entre los tres agentes y revisión humana por versiones. La web actual consulta periódicamente mientras hay trabajo en curso. El arranque del proyecto con Supabase nativo, las rutinas programadas y la publicación en Telegram siguen pendientes.
+El producto incluye inicio de sesión, plano y panel móvil, motes, historial por fecha, traspaso entre los tres agentes y revisión humana por versiones. La web actual consulta periódicamente mientras hay trabajo en curso. El entorno de desarrollo arranca con Supabase nativo. Las rutinas programadas y la publicación en Telegram siguen pendientes.
 
 | Si necesitas… | Abre |
 | --- | --- |

@@ -25,6 +25,8 @@ Las funciones SQL viven en [`supabase/migrations/`](../supabase/migrations). El 
 
 La clave del worker vive en su entorno local de servidor. Las migraciones nuevas se versionan en Git. En cambios de esquema, comprueba el arranque desde cero y la actualización desde la migración anterior. En cambios de permisos, usa cuentas de prueba de dos oficinas.
 
+`pnpm local:start` usa la CLI fijada en el proyecto. Supabase guarda las versiones de los servicios en [`supabase.lock`](../supabase/supabase.lock). El servidor web y el worker reciben la URL local y sus credenciales en sus propios archivos de entorno. La instancia asigna puertos por rama y conserva sus datos al detenerse.
+
 La [guía para personas](GUIA-PERSONAS.md) explica la configuración local y la consulta de solo lectura.
 
 ## Inventario del código
@@ -33,7 +35,7 @@ La [guía para personas](GUIA-PERSONAS.md) explica la configuración local y la 
 
 Este bloque se genera con `pnpm docs:sync`.
 
-Huella del código `70e115f3dc5e`
+Huella del código `70c10c43368a`
 
 - [`apps/web/lib/office-day.ts`](../apps/web/lib/office-day.ts)
 - [`apps/web/lib/tasks.ts`](../apps/web/lib/tasks.ts)
@@ -56,5 +58,6 @@ Huella del código `70e115f3dc5e`
 - [`supabase/migrations/20261201103256_agent_display_names.sql`](../supabase/migrations/20261201103256_agent_display_names.sql)
 - [`supabase/migrations/20261201110336_collaborator_readonly.sql`](../supabase/migrations/20261201110336_collaborator_readonly.sql)
 - [`supabase/seed.sql`](../supabase/seed.sql)
+- [`supabase/supabase.lock`](../supabase/supabase.lock)
 
 <!-- inventario:fin -->

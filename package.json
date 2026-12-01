@@ -2,9 +2,13 @@
   "name": "oficina",
   "private": true,
   "packageManager": "pnpm@9.15.9",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
+    "local:start": "node scripts/configure-local.mjs --start",
     "local:configure": "node scripts/configure-local.mjs",
+    "local:stop": "supabase stack stop",
     "dev": "pnpm --parallel --filter './apps/*' dev",
     "build": "pnpm --filter @oficina/web build",
     "typecheck": "pnpm --filter @oficina/web typecheck",
@@ -12,5 +16,8 @@
     "docs:sync": "node scripts/sync-docs.mjs",
     "docs:check": "node scripts/sync-docs.mjs --check"
   },
-  "devDependencies": { "@playwright/test": "1.65.1" }
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "supabase": "3.4.0"
+  }
 }

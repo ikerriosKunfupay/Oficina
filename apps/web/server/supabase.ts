@@ -29,5 +29,5 @@ export async function serverClient() {
 
 export function demoEnabled() {
   return process.env.OFICINA_LOCAL_DEMO === "true"
-    && ["http://127.0.0.1:55421", "http://localhost:55421"].includes(supabaseSettings().url);
+    && /^http:\/\/(?:127\.0\.0\.1|localhost):[1-9]\d{0,4}$/.test(supabaseSettings().url);
 }
