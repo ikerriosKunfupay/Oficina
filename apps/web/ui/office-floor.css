@@ -157,7 +157,10 @@
 }
 .agent-detail h2 { font-weight: 850; font-size: 1.53rem; letter-spacing: -.02em; }
 .agent-detail p { color: var(--muted); max-width: 66ch; }
-.agent-meta { align-self: start; }
+.agent-meta { align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; }
+@media (max-width: 480px) {
+  .agent-detail { grid-template-columns: minmax(0, 1fr); }
+}
 .agent-detail .agent-nickname { color: #b7dbf7; font-weight: 810; overflow-wrap: anywhere; }
 .agent-contribution { grid-column: 1 / -1; margin-top: .15rem; overflow-wrap: anywhere; }
 .agent-contribution summary { width: fit-content; cursor: pointer; font-size: .92rem; font-weight: 790; }

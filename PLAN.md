@@ -20,7 +20,7 @@ El vídeo permite reconstruir la experiencia y los flujos. El esquema, los prove
 | Momento del vídeo | Implementación en Oficina |
 | --- | --- |
 | 00:00–00:29 · Plano y estados | El plano muestra los tres puestos, sus estados y la actividad de la fecha elegida. Los encargos programados aparecen junto a los manuales y usan la misma cadena de agentes. |
-| 00:30–00:43 · Panel móvil y ficha | El panel actual abre el puesto y su aportación. El siguiente alcance de la ficha es reunir su historial de encargos, entregas e instrucciones y ofrecer un acceso para hablar con el agente. |
+| 00:30–00:43 · Panel móvil y ficha | El panel abre el puesto y su ficha de entregas, encargos, registro e instrucciones. En las entregas se puede abrir la aportación recibida y la producida por el agente. El chat por agente queda para un paso posterior. |
 | 00:44–01:50 · Rutina, borradores y programación | La primera rutina diaria ya crea el borrador para revisión. El siguiente tramo del flujo editorial es devolver el comentario al Editor, programar la versión aprobada y llevarla a un canal privado de pruebas. |
 | 01:51–02:57 · Análisis y variantes | Empezar con datos deportivos ficticios y conservar la fuente de cada cifra. Añadir formatos por canal, tablas e imágenes cuando la revisión y el envío de texto funcionen. |
 

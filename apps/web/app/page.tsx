@@ -1,10 +1,12 @@
 import { randomUUID } from "node:crypto";
 import Link from "next/link";
+import { agentProfileHref } from "@/lib/agent-profile";
 import { officeHref } from "@/lib/office-day";
 import { loadOffice, type OfficeFilters } from "@/server/office";
 import { isPending, taskStatus } from "@/lib/tasks";
 import { signOut } from "@/server/actions";
 import { AgentNickname } from "@/ui/agent-nickname";
+import { DraftContent } from "@/ui/draft-content";
 import { OfficeActivity, type OfficeEvent } from "@/ui/office-activity";
 import { OfficeFloor } from "@/ui/office-floor";
 import { OfficeRoutine } from "@/ui/office-routine";
@@ -16,18 +18,6 @@ import { TaskRefresh } from "@/ui/task-refresh";
 function Status({ status }: { status: string }) {
   const { label, tone } = taskStatus[status];
   return <span className={`status ${tone}`}><i aria-hidden="true" />{label}</span>;
-}
-
-function DraftContent({ body }: { body: string }) {
-  return <div className="draft-content">
-    {body.split("\n\n").map((paragraph, index) => {
-      const heading = [
-        "Encargo recibido", "Propuesta de estructura", "Análisis de partida", "Borrador editorial",
-        "Propuesta de publicación", "Revisión automática",
-      ].includes(paragraph);
-      return heading ? <h3 key={index}>{paragraph}</h3> : <p key={index}>{paragraph}</p>;
-    })}
-  </div>;
 }
 
 export default async function Office({
@@ -111,7 +101,10 @@ export default async function Office({
             {agent.nickname && <p className="agent-nickname">{agent.nickname}</p>}
             <p>{agent.description}</p>
           </div>
-          <div className="agent-meta"><span className="department">{agent.department}</span></div>
+          <div className="agent-meta">
+            <span className="department">{agent.department}</span>
+            <Link className="example" href={agentProfileHref(agent.id, { day, taskId: selected?.id })}>Ver ficha</Link>
+          </div>
           {canEdit && <AgentNickname key={agent.id} id={agent.id} nickname={agent.nickname} />}
           {agentStep?.result_body && <details className="agent-contribution">
             <summary>Aportación de {agent.name}</summary>

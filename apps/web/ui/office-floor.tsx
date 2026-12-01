@@ -6,18 +6,10 @@ import {
   drawOffice, floorHeight, floorWidth, markerPosition, meetingPosition, workflowRoles, type WorkflowRole,
 } from "./floor-plan";
 import { officeHref } from "@/lib/office-day";
+import { stepLabels } from "@/lib/tasks";
 
 type Agent = { id: string; name: string; nickname: string | null; workflow_role: string | null };
 type Step = { agent_id: string; status: string };
-
-const stepLabels: Record<string, string> = {
-  idle: "Disponible",
-  waiting: "En espera",
-  queued: "En cola",
-  running: "Trabajando",
-  completed: "Entregado",
-  failed: "Error",
-};
 
 const assignments: Record<WorkflowRole, string> = {
   analyst: "Prepara el análisis",

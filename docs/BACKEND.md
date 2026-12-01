@@ -7,6 +7,7 @@ Oficina usa Next.js para las operaciones web, un proceso Node.js para el trabajo
 | Operación | Implementación |
 | --- | --- |
 | Abrir la oficina | [`loadOffice`](../apps/web/server/office.ts) comprueba la sesión y trae agentes, encargos y actividad del espacio. El día se calcula en la zona del espacio. |
+| Consultar la ficha del agente | [`loadAgentProfile`](../apps/web/server/agent-profile.ts) usa la sesión del usuario y las políticas de la oficina. Carga de diez en diez los encargos, aportaciones, pasos o instrucciones de la sección abierta. |
 | Iniciar y cerrar sesión | [Acciones de servidor](../apps/web/server/actions.ts), [cliente de servidor](../apps/web/server/supabase.ts) y [proxy de sesión](../apps/web/proxy.ts). |
 | Crear un encargo | `create_office_task` valida el actor y usa el identificador de solicitud para que un reintento no cree otro encargo. PostgreSQL registra la ejecución inicial y la encola. |
 | Configurar o probar la rutina | [Acciones de rutinas](../apps/web/server/routines.ts) validan el formulario. PostgreSQL comprueba que el usuario sea operador de esa oficina. `run_office_routine` crea un encargo manual con un identificador de solicitud estable. |
@@ -16,6 +17,8 @@ Oficina usa Next.js para las operaciones web, un proceso Node.js para el trabajo
 | Personalizar un agente | La acción de la ficha actualiza `agents.nickname`. Las políticas de PostgreSQL aplican los permisos y limitan la escritura a la columna del mote. |
 
 Las funciones SQL viven en [`supabase/migrations/`](../supabase/migrations). El modelo separa el encargo (`tasks`), la ejecución (`runs`, `run_steps`) y la entrega versionada (`artifacts`, `artifact_versions`, `artifact_reviews`).
+
+La ficha reconstruye el historial con esos mismos registros. Los encargos incluyen los que el agente inició y aquellos en los que aparece como participante. Las aportaciones usan la posición de cada paso para mostrar la entrada y el siguiente destinatario. El registro conserva la versión de instrucciones usada en ese paso. **Instrucciones** muestra las versiones guardadas en `agent_versions` y marca la más reciente como vigente.
 
 ## Programación e idempotencia
 
@@ -45,12 +48,14 @@ La [guía para personas](GUIA-PERSONAS.md) explica la configuración local y la 
 
 Este bloque se genera con `pnpm docs:sync`.
 
-Huella del código `084c283b4ada`
+Huella del código `1fa249593fa1`
 
+- [`apps/web/lib/agent-profile.ts`](../apps/web/lib/agent-profile.ts)
 - [`apps/web/lib/office-day.ts`](../apps/web/lib/office-day.ts)
 - [`apps/web/lib/tasks.ts`](../apps/web/lib/tasks.ts)
 - [`apps/web/proxy.ts`](../apps/web/proxy.ts)
 - [`apps/web/server/actions.ts`](../apps/web/server/actions.ts)
+- [`apps/web/server/agent-profile.ts`](../apps/web/server/agent-profile.ts)
 - [`apps/web/server/database.types.ts`](../apps/web/server/database.types.ts)
 - [`apps/web/server/office.ts`](../apps/web/server/office.ts)
 - [`apps/web/server/routines.ts`](../apps/web/server/routines.ts)

@@ -12,6 +12,7 @@ La interfaz está en Next.js y React. Usa CSS y un lienzo para dibujar el plano.
 | Fecha, actividad y actualización | [Barra superior](../apps/web/ui/office-topbar.tsx), [actividad](../apps/web/ui/office-activity.tsx), [refresco](../apps/web/ui/task-refresh.tsx) y [funciones de fecha](../apps/web/lib/office-day.ts). |
 | Encargos, motes y revisión | [Nuevo encargo](../apps/web/ui/task-form.tsx), [motes](../apps/web/ui/agent-nickname.tsx) y [controles de revisión](../apps/web/ui/review-controls.tsx). |
 | Rutina diaria | [Panel de rutina](../apps/web/ui/office-routine.tsx) con hora, plantilla, pausa, ejecución manual y enlace al encargo de la fecha. |
+| Ficha del agente | [Pantalla de agente](../apps/web/ui/agent-profile.tsx) y [ruta](../apps/web/app/agentes/[agentId]/page.tsx) con Entregas, Encargos, Registro e Instrucciones. |
 
 ## Comportamiento que hay que conservar
 
@@ -20,6 +21,7 @@ La interfaz está en Next.js y React. Usa CSS y un lienzo para dibujar el plano.
 - La entrega muestra la versión más reciente y su historial. Si otra persona cambia la entrega mientras se revisa, el formulario pide cargar la versión actual.
 - El panel ofrece estados de lectura, vacío, fallo y trabajo pendiente. En móvil, la navegación baja a Plano, Agentes, Entregas o Actividad.
 - El historial etiqueta los encargos de rutina como programados o manuales. Una rutina activa del día actual refresca el panel para que aparezca el encargo generado por el worker.
+- **Ver ficha** abre el historial del puesto seleccionado. La sección y la página tienen URL propia. **Volver al plano** recupera la fecha y el encargo que estaban abiertos.
 
 Verifica el cambio con teclado y en móvil. [Pruebas de navegador](../tests/e2e/first-delivery.spec.ts) cubre el flujo editorial, la fecha, los motes y el acceso de lectura. [Guía para personas](GUIA-PERSONAS.md) recoge los comandos.
 
@@ -29,17 +31,23 @@ Verifica el cambio con teclado y en móvil. [Pruebas de navegador](../tests/e2e/
 
 Este bloque se genera con `pnpm docs:sync`.
 
-Huella del código `08f4969dfac4`
+Huella del código `eb2a26db1c79`
 
+- [`apps/web/app/agentes/[agentId]/not-found.tsx`](../apps/web/app/agentes/%5BagentId%5D/not-found.tsx)
+- [`apps/web/app/agentes/[agentId]/page.tsx`](../apps/web/app/agentes/%5BagentId%5D/page.tsx)
 - [`apps/web/app/error.tsx`](../apps/web/app/error.tsx)
 - [`apps/web/app/layout.tsx`](../apps/web/app/layout.tsx)
 - [`apps/web/app/login/page.tsx`](../apps/web/app/login/page.tsx)
 - [`apps/web/app/page.tsx`](../apps/web/app/page.tsx)
+- [`apps/web/lib/agent-profile.ts`](../apps/web/lib/agent-profile.ts)
 - [`apps/web/lib/office-day.ts`](../apps/web/lib/office-day.ts)
 - [`apps/web/lib/tasks.ts`](../apps/web/lib/tasks.ts)
 - [`apps/web/next.config.ts`](../apps/web/next.config.ts)
 - [`apps/web/package.json`](../apps/web/package.json)
 - [`apps/web/ui/agent-nickname.tsx`](../apps/web/ui/agent-nickname.tsx)
+- [`apps/web/ui/agent-profile.module.css`](../apps/web/ui/agent-profile.module.css)
+- [`apps/web/ui/agent-profile.tsx`](../apps/web/ui/agent-profile.tsx)
+- [`apps/web/ui/draft-content.tsx`](../apps/web/ui/draft-content.tsx)
 - [`apps/web/ui/floor-plan.ts`](../apps/web/ui/floor-plan.ts)
 - [`apps/web/ui/globals.css`](../apps/web/ui/globals.css)
 - [`apps/web/ui/login-form.tsx`](../apps/web/ui/login-form.tsx)

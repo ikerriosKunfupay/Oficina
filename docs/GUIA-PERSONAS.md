@@ -10,6 +10,10 @@ Oficina es un panel donde puedes encargar un borrador, seguir el trabajo de tres
 4. En **Entrega** puedes editar el texto, pedir cambios o aprobar la versión actual. Cada edición crea otra versión. **Versiones anteriores** conserva el historial.
 5. Usa el selector de fecha para consultar actividad de otro día. En móvil puedes ir a Plano, Agentes, Entregas o Actividad desde la barra inferior.
 
+## Consultar la ficha de un agente
+
+Selecciona el puesto en el plano o en **Departamentos** y pulsa **Ver ficha**. **Entregas** muestra qué recibió y qué entregó el agente. **Encargos** lista los trabajos en los que participó. **Registro** detalla la ejecución y **Instrucciones** permite consultar cada versión. Pulsa **Volver al plano** para regresar al encargo que tenías abierto.
+
 ## Probar una rutina
 
 1. En **Rutina editorial**, fija **Hora diaria** para un minuto próximo en la zona que indica el panel.

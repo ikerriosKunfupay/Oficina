@@ -12,6 +12,15 @@ export const taskStatus: Record<string, { label: string; tone: string }> = {
   failed: { label: "Fallido", tone: "failed" },
 };
 
+export const stepLabels: Record<string, string> = {
+  idle: "Disponible",
+  waiting: "En espera",
+  queued: "En cola",
+  running: "Trabajando",
+  completed: "Entregado",
+  failed: "Error",
+};
+
 export function isPending(status: string) {
   return status === "queued" || status === "running";
 }

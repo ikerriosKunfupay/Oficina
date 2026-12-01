@@ -43,6 +43,25 @@ test("un borrador se devuelve, se edita y se aprueba desde la entrega", async ({
   await expect(editor).toBeVisible();
   await editor.getByText("Aportación de Editor", { exact: true }).click();
   await expect(editor.getByRole("heading", { name: "Análisis de partida" })).toBeVisible();
+  const officeUrl = page.url();
+  await editor.getByRole("link", { name: "Ver ficha" }).click();
+  await expect(page).toHaveURL(/\/agentes\/[0-9a-f-]{36}\?/);
+  const sections = page.getByRole("navigation", { name: "Secciones de la ficha" });
+  const assignment = page.getByRole("article").filter({ has: page.getByRole("heading", { name: brief, exact: true }) });
+  await expect(assignment.getByText(/Recibió de .*Analista/)).toBeVisible();
+  await expect(assignment.getByText(/Pasó a .*Revisor/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+  await assignment.getByText("Ver aportación recibida").click();
+  await expect(assignment.getByRole("heading", { name: "Análisis de partida" })).toBeVisible();
+  await sections.getByRole("link", { name: "Encargos", exact: true }).click();
+  await expect(assignment.getByRole("heading", { name: brief })).toBeVisible();
+  await sections.getByRole("link", { name: "Registro", exact: true }).click();
+  await expect(assignment.getByText("Intentos", { exact: true })).toBeVisible();
+  await expect(assignment.getByText("Simulador", { exact: true })).toBeVisible();
+  await sections.getByRole("link", { name: "Instrucciones", exact: true }).click();
+  await expect(page.getByText("Vigente", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: /Volver al plano/ }).click();
+  await expect(page).toHaveURL(officeUrl);
   await page.reload();
   await expect(delivery.getByText("Borrador · Versión 1", { exact: true })).toBeVisible();
   await expect(delivery.getByText(brief, { exact: true })).toBeVisible();
@@ -111,6 +130,11 @@ test("el acceso de lectura y el aislamiento se aplican también en la API", asyn
   await expect(page.getByRole("button", { name: "Crear encargo" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Aprobar versión" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: /^(Poner|Cambiar) mote$/ })).toHaveCount(0);
+  await page.goto(`/agentes/${ownAgent}?vista=instrucciones`);
+  await expect(page.getByRole("heading", { name: "Analista", exact: true })).toBeVisible();
+  await expect(page.getByText("Vigente", { exact: true })).toBeVisible();
+  await page.goto(`/agentes/${foreignAgent}?vista=instrucciones`);
+  await expect(page.getByRole("heading", { name: "Ficha no disponible" })).toBeVisible();
 
   const reader = await authenticate(request, "lector@oficina.test");
   const readerWrite = await request.post(`${endpoint}/rest/v1/rpc/create_office_task`, {
@@ -171,6 +195,10 @@ test("el mote se conserva en el plano y puede quitarse desde la ficha", async ({
     await expect(mapMarker).toBeVisible();
     await expect(agent.getByRole("heading", { name: "Analista externo", exact: true })).toBeVisible();
     await expect(page.getByRole("complementary", { name: "Flujo de trabajo" }).getByText(nickname, { exact: true })).toBeVisible();
+    await agent.getByRole("link", { name: "Ver ficha" }).click();
+    await expect(page.getByRole("navigation", { name: "Secciones de la ficha" })).toBeVisible();
+    await expect(page.getByRole("main").getByText(nickname, { exact: true })).toBeVisible();
+    await page.getByRole("link", { name: /Volver al plano/ }).click();
 
     await agent.getByRole("button", { name: "Cambiar mote" }).click();
     await agent.getByRole("button", { name: "Quitar mote" }).click();
