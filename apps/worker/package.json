@@ -1,0 +1,7 @@
+{
+  "name": "@oficina/worker",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node --env-file=.env.local --env-file-if-exists=.env.openai index.mjs" },
+  "dependencies": { "@supabase/supabase-js": "2.120.0" }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "oficina",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "local:configure": "node scripts/configure-local.mjs",
+    "dev": "pnpm --parallel --filter './apps/*' dev",
+    "build": "pnpm --filter @oficina/web build",
+    "typecheck": "pnpm --filter @oficina/web typecheck",
+    "test:e2e": "playwright test",
+    "docs:sync": "node scripts/sync-docs.mjs",
+    "docs:check": "node scripts/sync-docs.mjs --check"
+  },
+  "devDependencies": { "@playwright/test": "1.65.1" }
+}

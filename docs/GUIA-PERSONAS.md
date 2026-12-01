@@ -1,0 +1,51 @@
+# Guía para personas
+
+Oficina es un panel donde puedes encargar un borrador, seguir el trabajo de tres agentes y decidir qué versión queda aprobada.
+
+## Probar el recorrido
+
+1. Abre [localhost:3000](http://localhost:3000) y selecciona **Entrar con cuenta de prueba**.
+2. En **Nuevo encargo**, elige **Usar ejemplo** y pulsa **Crear encargo**.
+3. Selecciona un puesto en el plano para ver su **Aportación**. Analista, Editor y Revisor se pasan el encargo automáticamente. **Poner mote** personaliza cómo se muestra el agente.
+4. En **Entrega** puedes editar el texto, pedir cambios o aprobar la versión actual. Cada edición crea otra versión. **Versiones anteriores** conserva el historial.
+5. Usa el selector de fecha para consultar actividad de otro día. En móvil puedes ir a Plano, Agentes, Entregas o Actividad desde la barra inferior.
+
+## Desarrollo local
+
+El trabajo previsto se hace en localhost sin Docker. La adaptación a Supabase nativo todavía está pendiente. El arranque anterior usa `supabase start` en modo contenedores. El [script de configuración](../scripts/configure-local.mjs) lee el entorno de un Supabase local en `127.0.0.1:55421`.
+
+El repositorio usa Node 22.18 o posterior y pnpm 9.15.9. Con el Supabase local disponible, instala y arranca desde la raíz.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm local:configure
+pnpm dev
+```
+
+El worker usa un proveedor simulado por defecto. Para una prueba con OpenAI y datos ficticios, define `OFICINA_AI_PROVIDER=openai`, `OPENAI_API_KEY` y `OPENAI_MODEL` en `apps/worker/.env.openai` y reinicia el worker. Los archivos `.env.*` con credenciales quedan fuera de GitHub.
+
+Si aparece «Falta la configuración de Supabase», comprueba que la API local esté disponible y vuelve a ejecutar `pnpm local:configure`.
+
+## Colaborar y verificar
+
+Crea tu rama desde `dev`, integra el cambio probado en `dev` y pasa a `main` cuando toque publicar. Si corriges un hotfix en `main`, sincroniza después `dev`. Actualiza la página técnica correspondiente en la misma entrega.
+
+```bash
+pnpm typecheck
+node --test apps/worker/draft-provider.test.mjs tests/unit/office-day.test.mjs
+pnpm build
+pnpm docs:sync
+pnpm docs:check
+```
+
+Con la web, el worker y Supabase abiertos, instala Chromium con `pnpm exec playwright install chromium` y ejecuta `pnpm test:e2e`. Si ya tienes Google Chrome, puedes usar `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome pnpm test:e2e`.
+
+## Consultar Supabase
+
+Para consultar la base remota, usa el acceso de solo lectura compartido por privado con `psql` o DBeaver en modo SSL `require`. El acceso queda limitado a las vistas del espacio asignado.
+
+```sql
+select nombre, mote, puesto from oficina_lectura.agentes order by nombre;
+```
+
+Para saber dónde cambiar una parte o cómo se relacionan los procesos, abre [Arquitectura](ARQUITECTURA.md).
