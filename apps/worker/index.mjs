@@ -13,12 +13,24 @@ const db = createClient(url, workerKey, {
 const provider = createDraftProvider(process.env);
 
 let stopping = false;
+let nextRoutineCheck = 0;
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.once(signal, () => { stopping = true; });
 }
 
 console.info(`Worker de Oficina listo (${provider.name}).`);
 while (!stopping) {
+  if (performance.now() >= nextRoutineCheck) {
+    nextRoutineCheck = performance.now() + 5000;
+    try {
+      const { data: enqueued, error } = await db.rpc("enqueue_due_office_routines");
+      if (error) throw error;
+      if (enqueued) console.info("Encargos programados en cola:", enqueued);
+    } catch (error) {
+      console.error("Las rutinas se volverán a consultar.", error.code ?? error.name);
+    }
+  }
+
   try {
     const { data: job, error } = await db.rpc("claim_office_run");
     if (error) throw error;

@@ -19,6 +19,7 @@ flowchart LR
     U["Operador"] --> UI["Rutas y componentes web"]
     UI --> S["Servidor web · sesión, lecturas y acciones"]
     S --> DB["PostgreSQL · datos, permisos y cola"]
+    W -->|Consulta de rutinas vencidas| DB
     DB --> W["Worker · Analista, Editor y Revisor"]
     W --> IA["Proveedor simulado u OpenAI"]
     W --> DB
@@ -33,7 +34,7 @@ flowchart LR
 
 ## Estado actual
 
-El producto incluye inicio de sesión, plano y panel móvil, motes, historial por fecha, traspaso entre los tres agentes y revisión humana por versiones. La web actual consulta periódicamente mientras hay trabajo en curso. El entorno de desarrollo arranca con Supabase nativo. Las rutinas programadas y la publicación en Telegram siguen pendientes.
+El producto incluye inicio de sesión, plano y panel móvil, motes, historial por fecha, una rutina editorial diaria, traspaso entre los tres agentes y revisión humana por versiones. La web consulta periódicamente cuando la rutina está activa el día actual o hay trabajo en curso. El entorno de desarrollo arranca con Supabase nativo. La devolución automatizada al Editor y la publicación en Telegram siguen pendientes.
 
 | Si necesitas… | Abre |
 | --- | --- |

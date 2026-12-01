@@ -116,7 +116,25 @@
 .rail-footer button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .22em; }
 .workspace { grid-area: work; min-width: 0; scroll-margin-top: calc(var(--topbar) + .75rem); }
 .office-workbench { width: min(100%, 78rem); padding: clamp(1rem, 3vw, 2.25rem) clamp(1rem, 3.1vw, 2.65rem) 4rem; }
-#nuevo-encargo, #entrega, #agente, #actividad, #departamentos, #plano { scroll-margin-top: calc(var(--topbar) + .65rem); }
+#nuevo-encargo, #entrega, #agente, #actividad, #departamentos, #plano, #rutina { scroll-margin-top: calc(var(--topbar) + .65rem); }
+.office-routine {
+  display: grid;
+  gap: .65rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: .75rem;
+  margin: 0 0 1.15rem;
+  padding: clamp(.9rem, 3vw, 1.2rem);
+}
+.office-routine h2, .office-routine p { margin: 0; }
+.routine-form { display: grid; gap: .45rem; }
+.routine-options, .routine-recent { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+.routine-options label { display: inline-flex; align-items: center; gap: .55rem; }
+.routine-options input[type="time"] { width: auto; }
+.routine-toggle input { width: 1.15rem; height: 1.15rem; accent-color: #9de8d1; }
+.routine-active { color: #a7e9d4; }
+.routine-state, .routine-recent span { color: var(--muted); }
+.routine-recent a { text-decoration: underline; text-underline-offset: .2em; }
 
 @media (max-width: 1260px) {
   .office-layout { --rail-width: 11.6rem; }

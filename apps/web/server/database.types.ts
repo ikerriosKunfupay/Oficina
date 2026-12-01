@@ -204,6 +204,41 @@ export type Database = {
           },
         ]
       }
+      office_routines: {
+        Row: {
+          brief: string
+          enabled: boolean
+          id: string
+          local_time: string
+          planned_since: string
+          workspace_id: string
+        }
+        Insert: {
+          brief: string
+          enabled?: boolean
+          id?: string
+          local_time: string
+          planned_since?: string
+          workspace_id: string
+        }
+        Update: {
+          brief?: string
+          enabled?: boolean
+          id?: string
+          local_time?: string
+          planned_since?: string
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "office_routines_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: true
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       run_steps: {
         Row: {
           agent_id: string
@@ -328,6 +363,9 @@ export type Database = {
           created_at: string
           created_by: string | null
           id: string
+          routine_day: string | null
+          routine_id: string | null
+          routine_scheduled_for: string | null
           status: string
           workspace_id: string
         }
@@ -338,6 +376,9 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id: string
+          routine_day?: string | null
+          routine_id?: string | null
+          routine_scheduled_for?: string | null
           status?: string
           workspace_id: string
         }
@@ -348,10 +389,20 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          routine_day?: string | null
+          routine_id?: string | null
+          routine_scheduled_for?: string | null
           status?: string
           workspace_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "tasks_routine_workspace_fk"
+            columns: ["workspace_id", "routine_id"]
+            isOneToOne: false
+            referencedRelation: "office_routines"
+            referencedColumns: ["workspace_id", "id"]
+          },
           {
             foreignKeyName: "tasks_workspace_id_agent_id_agent_version_fkey"
             columns: ["workspace_id", "agent_id", "agent_version"]
@@ -389,6 +440,7 @@ export type Database = {
         Args: { p_agent_id: string; p_brief: string; p_request_id: string }
         Returns: string
       }
+      enqueue_due_office_routines: { Args: never; Returns: number }
       finish_office_step: {
         Args: {
           p_body: string
@@ -410,6 +462,14 @@ export type Database = {
           p_version: number
         }
         Returns: undefined
+      }
+      run_office_routine: {
+        Args: { p_request_id: string; p_routine_id: string }
+        Returns: string
+      }
+      save_office_routine: {
+        Args: { p_brief: string; p_enabled: boolean; p_local_time: string; p_workspace_id: string }
+        Returns: string
       }
     }
     Enums: {
@@ -543,4 +603,3 @@ export const Constants = {
     Enums: {},
   },
 } as const
-

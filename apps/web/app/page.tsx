@@ -7,6 +7,7 @@ import { signOut } from "@/server/actions";
 import { AgentNickname } from "@/ui/agent-nickname";
 import { OfficeActivity, type OfficeEvent } from "@/ui/office-activity";
 import { OfficeFloor } from "@/ui/office-floor";
+import { OfficeRoutine } from "@/ui/office-routine";
 import { OfficeTopbar } from "@/ui/office-topbar";
 import { ReviewControls } from "@/ui/review-controls";
 import { TaskForm } from "@/ui/task-form";
@@ -32,10 +33,11 @@ function DraftContent({ body }: { body: string }) {
 export default async function Office({
   searchParams,
 }: { searchParams: Promise<OfficeFilters> }) {
+  const filters = await searchParams;
   const {
     workspace, timeZone, today, day, canEdit, agents, entryAgent, agent, tasks, taskCount,
-    activitySteps, deliveryCount, selected,
-  } = await loadOffice(await searchParams);
+    activitySteps, deliveryCount, routine, recentRoutineTask, selected,
+  } = await loadOffice(filters);
 
   const departments = Map.groupBy(agents ?? [], (item) => item.department);
   const events: OfficeEvent[] = (tasks ?? []).map((task) => ({
@@ -97,7 +99,7 @@ export default async function Office({
       </aside>
 
       {agent && entryAgent ? <main className="workspace" id="contenido">
-        <TaskRefresh waiting={waiting} />
+        <TaskRefresh waiting={waiting} watchingRoutine={day === today && routine?.enabled === true} />
         <h1 className="sr-only">{workspace?.name}</h1>
         <OfficeFloor agents={agents ?? []} steps={steps} selectedAgentId={agent.id} taskId={selected?.id} day={day}
           historic={Boolean(selected && !steps.length)}
@@ -117,6 +119,9 @@ export default async function Office({
             <DraftContent body={agentStep.result_body} />
           </details>}
         </section>
+
+        {workspace && <OfficeRoutine workspaceId={workspace.id} routine={routine} recentTask={recentRoutineTask}
+          canEdit={canEdit} day={day} timeZone={timeZone} requestId={randomUUID()} openedTaskId={filters.task} />}
 
         <div className="work-grid">
           <section className="compose" id="nuevo-encargo" aria-labelledby="compose-title">
@@ -176,6 +181,7 @@ export default async function Office({
                 >
                   <span className="task-summary">
                     <span className="task-brief">{task.brief}</span>
+                    {task.routine_id && <small>{task.routine_day ? "Rutina programada" : "Rutina manual"}</small>}
                     <time dateTime={task.created_at}>{formatDate.format(new Date(task.created_at))}</time>
                   </span>
                   <Status status={task.status} />

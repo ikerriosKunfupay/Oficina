@@ -10,6 +10,15 @@ Oficina es un panel donde puedes encargar un borrador, seguir el trabajo de tres
 4. En **Entrega** puedes editar el texto, pedir cambios o aprobar la versión actual. Cada edición crea otra versión. **Versiones anteriores** conserva el historial.
 5. Usa el selector de fecha para consultar actividad de otro día. En móvil puedes ir a Plano, Agentes, Entregas o Actividad desde la barra inferior.
 
+## Probar una rutina
+
+1. En **Rutina editorial**, fija **Hora diaria** para un minuto próximo en la zona que indica el panel.
+2. Escribe el **Encargo habitual**, marca **Activar rutina** y pulsa **Guardar rutina**.
+3. Deja en marcha la web y el worker. El encargo aparece como **Rutina programada** en **Encargos recientes**. Abre **Ver encargo de la fecha** para seguir las aportaciones hasta **Para revisar**.
+4. Quita la marca de **Activar rutina** y guarda para parar las próximas ejecuciones. **Ejecutar ahora** prueba el mismo encargo habitual aunque la rutina esté en pausa.
+
+En localhost, el worker debe estar en marcha para que el encargo aparezca a la hora prevista. Si vuelve a arrancar más tarde el mismo día, puede recoger una ocurrencia pendiente de ese día.
+
 ## Desarrollo local
 
 Oficina arranca en localhost con Supabase nativo. Necesitas Node 22.18 o posterior, pnpm 9.15.9 y un sistema compatible con el runtime nativo, como macOS 14 o posterior con Apple silicon o Linux compatible. El repositorio instala su propia versión de la CLI. [Requisitos del runtime nativo de Supabase](https://supabase.com/docs/guides/local-development/docker-and-native-runtimes)

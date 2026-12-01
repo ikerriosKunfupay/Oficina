@@ -15,6 +15,19 @@ Este plan describe el producto y la arquitectura objetivo. Para ver qué está i
 
 El vídeo permite reconstruir la experiencia y los flujos. El esquema, los proveedores de IA, la implementación de los envíos y el tipo de app móvil son decisiones de este plan. Los textos visibles en Telegram y las instrucciones de los agentes de la grabación son ejemplos del producto. Oficina tendrá su propio diseño, su propia marca y sus propias plantillas.
 
+### De la referencia al código
+
+| Momento del vídeo | Implementación en Oficina |
+| --- | --- |
+| 00:00–00:29 · Plano y estados | El plano muestra los tres puestos, sus estados y la actividad de la fecha elegida. Los encargos programados aparecen junto a los manuales y usan la misma cadena de agentes. |
+| 00:30–00:43 · Panel móvil y ficha | El panel actual abre el puesto y su aportación. El siguiente alcance de la ficha es reunir su historial de encargos, entregas e instrucciones y ofrecer un acceso para hablar con el agente. |
+| 00:44–01:50 · Rutina, borradores y programación | La primera rutina diaria ya crea el borrador para revisión. El siguiente tramo del flujo editorial es devolver el comentario al Editor, programar la versión aprobada y llevarla a un canal privado de pruebas. |
+| 01:51–02:57 · Análisis y variantes | Empezar con datos deportivos ficticios y conservar la fuente de cada cifra. Añadir formatos por canal, tablas e imágenes cuando la revisión y el envío de texto funcionen. |
+
+El primer recorrido automatizado se prueba localmente con una hora próxima. La [guía para personas](docs/GUIA-PERSONAS.md#probar-una-rutina) indica cómo reproducirlo.
+
+La charla de Impulso IA sirve como referencia complementaria para la visibilidad del trabajo de los agentes, la agenda y el historial de tareas. [Diseña tu oficina de IA](https://www.youtube.com/watch?v=pT3JDL7fQlI&t=41)
+
 ## Alcance y entregas
 
 | Entrega | Qué permite hacer |
