@@ -40,6 +40,8 @@ La clave del worker vive en su entorno local de servidor. Las migraciones nuevas
 
 `pnpm local:start` usa la CLI fijada en el proyecto. Supabase guarda las versiones de los servicios en [`supabase.lock`](../supabase/supabase.lock). El servidor web y el worker reciben la URL local y sus credenciales en sus propios archivos de entorno. La instancia asigna puertos por rama y conserva sus datos al detenerse.
 
+Una preview de Vercel puede apuntar a una pasarela HTTPS temporal del Supabase local de pruebas. Configura su URL en `NEXT_PUBLIC_SUPABASE_URL` y la credencial de la pasarela en `SUPABASE_PREVIEW_GATEWAY_KEY` como secreto del entorno Preview de la rama correspondiente. Solo el servidor web usa esa credencial cuando `VERCEL_ENV` es `preview`. La conexión depende de que el túnel y Supabase sigan activos en el Mac.
+
 La [guía para personas](GUIA-PERSONAS.md) explica la configuración local y la consulta de solo lectura.
 
 ## Inventario del código
@@ -48,7 +50,7 @@ La [guía para personas](GUIA-PERSONAS.md) explica la configuración local y la 
 
 Este bloque se genera con `pnpm docs:sync`.
 
-Huella del código `1fa249593fa1`
+Huella del código `56d4f1c289e6`
 
 - [`apps/web/lib/agent-profile.ts`](../apps/web/lib/agent-profile.ts)
 - [`apps/web/lib/office-day.ts`](../apps/web/lib/office-day.ts)

@@ -5,7 +5,10 @@ import type { Database } from "./database.types";
 
 export function supabaseSettings() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const previewKey = process.env.VERCEL_ENV === "preview"
+    ? process.env.SUPABASE_PREVIEW_GATEWAY_KEY
+    : undefined;
+  const key = previewKey || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) throw new Error("Falta la configuración pública de Supabase.");
   return { url, key };
 }
