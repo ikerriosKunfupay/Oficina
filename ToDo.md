@@ -23,7 +23,9 @@ Oficina convierte un único encargo o una rutina en una entrega revisable. El ob
 
 ## Siguiente hito
 
-Completar en localhost un encargo manual de fútbol ficticio usando Analista, Editor y Revisor con el simulador. Desde la entrega, el operador aprueba la versión y ordena su envío por el worker. Primero se comprueba el despacho simulado. Después, con una cuenta de prueba autorizada, el texto aprobado debe aparecer una sola vez en Mensajes guardados y Oficina debe registrar su versión, estado e identificador de Telegram. [Alcance del primer envío](PLAN.md#primer-envío-de-prueba)
+Completar el envío desde una entrega aprobada. Primero, el operador ordena el envío simulado en localhost y el worker registra qué versión procesó, el destino y el resultado. Después, con una cuenta de prueba autorizada, el texto aprobado debe aparecer una sola vez en Mensajes guardados y Oficina debe registrar su identificador de Telegram. [Alcance del primer envío](PLAN.md#primer-envío-de-prueba)
+
+- [x] Verificado el 2 de diciembre de 2026 con Playwright en escritorio y móvil. Un encargo ficticio recorre Analista, Editor y Revisor con el simulador. Se solicita una corrección, se guarda una nueva versión y la aprobación se conserva al recargar. [Prueba del recorrido](tests/e2e/first-delivery.spec.ts)
 
 ## Próximas tareas en orden
 
