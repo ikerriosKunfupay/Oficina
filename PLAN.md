@@ -95,6 +95,12 @@ El mapa y la bandeja leen estos eventos. Una asignación muestra actividad en el
 
 **Programar por adelantado.** Telegram envía a la hora indicada lo que ya ha confirmado en su cola de mensajes programados. Si Oficina solo guarda el horario en su base de datos, el worker debe estar disponible a esa hora para despachar. Generar o corregir contenido con el Mac apagado requiere que el worker y sus dependencias, incluida la base de datos, sigan accesibles en remoto. Para un canal que publica cada 20–30 minutos, separar la preparación por lotes de las horas de envío. [Mensajes programados en Telegram](https://core.telegram.org/api/scheduled-messages)
 
+### Primer envío de prueba
+
+Reutilizar Analista, Editor y Revisor para producir en localhost un borrador de fútbol ficticio con el simulador. El operador revisa y aprueba el texto antes de ordenar el envío. El worker procesa la versión aprobada y conserva destino, estado e identificador de Telegram en la confirmación.
+
+Probar primero con un envío simulado. Después validar la entrega de texto a Guardados con una cuenta de prueba autorizada. El resultado esperado es un único mensaje con la versión aprobada y un registro visible en Oficina. Ensayar una orden repetida y la pérdida de confirmación. Tras ese recorrido se incorporan la rutina y los adjuntos. La selección de modelos se retoma con los criterios del [estudio de IA](docs/ESTUDIO-IA.md).
+
 ## Arquitectura
 
 ```mermaid
@@ -203,11 +209,11 @@ El panel cuenta agentes activos por ejecuciones con bloqueo vigente, entregas po
 
 | Fase | Trabajo | Criterio de aceptación |
 | --- | --- | --- |
-| 0. Preparar | Recoger ejemplos de entregas y una jornada tipo. Confirmar acceso a Metrika y sus derechos de uso, la cuenta de prueba para Guardados y el presupuesto. Comparar plantillas y modelos con datos ficticios. | Un colaborador puede levantar el entorno desde un clon. Fuente, formato, destino y modelo del piloto tienen criterios de aceptación. |
+| 0. Preparar | Recoger ejemplos de entregas y una jornada tipo. Preparar datos ficticios y una cuenta de prueba para Guardados. Confirmar acceso a Metrika y sus derechos de uso antes de añadir encuentros reales. | Un colaborador puede levantar el entorno desde un clon. La entrega de prueba tiene formato y destino definidos. |
 | 1. Base de trabajo | Migrar organizaciones, miembros, agentes y encargos. Configurar Auth por invitación, RLS, layout adaptable, mapa básico, directorio y ficha por agente. | Un usuario entra y navega en móvil y escritorio. Las pruebas SQL impiden ver filas de otra organización. |
 | 2. Primera entrega | Conectar el plano a la cola y al registro por agente. Encadenar Analista, Editor y Revisor con el simulador inicial y un adaptador de IA configurable. | El plano identifica quién está trabajando. Se puede consultar la aportación de cada agente y el borrador final pasa a revisión humana. |
 | 3. Revisión y Telegram | Completar el recorrido de encuentros a texto, tarjeta opcional, revisión y Guardados. Probar la sesión de usuario y la conciliación. Incorporar el bot para canales cuando se habilite la publicación. | Un encargo manual y otro de rutina dejan el paquete aprobado en Guardados con sus identificadores de mensaje. Las pruebas cubren texto solo, adjuntos, cambios de hora, dobles aprobaciones y fallos de red. |
-| 4. Rutina y operación | Programar la rutina nocturna, pasar informes a edición y diseño, incorporar tarjetas, costes, fuentes, filtros por fecha y notificaciones internas. | El operador abre por la mañana el lote esperado, puede corregirlo y ve el estado de cada publicación. |
+| 4. Rutina y operación | Programar la rutina nocturna, pasar informes a edición y diseño, incorporar tarjetas, costes, fuentes, filtros por fecha y notificaciones internas. Retomar la prueba de modelos tras validar el primer envío. | El operador abre por la mañana el lote esperado, puede corregirlo y ve el estado de cada publicación. |
 | 5. Experiencia completa | Completar el mapa original, PWA instalable, Realtime privado y métricas operativas. Añadir conectores y módulos restantes por uso. | Mapa, lista y móvil reflejan el mismo estado tras reconexión. Aprobaciones y calendario funcionan con teclado y en un móvil real. |
 | 6. Producción | Promover migraciones, desplegar web y worker, ensayar restauración, observar una jornada en staging, habilitar destinos por separado y formar al operador. | Checklist de operación superado y primera jornada trazada de la rutina a los mensajes. Se puede pausar, conciliar y reanudar. |
 

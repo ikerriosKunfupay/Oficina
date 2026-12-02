@@ -2,6 +2,14 @@
 
 Precios oficiales consultados el **2 de diciembre de 2026**. El objetivo es que un canal con publicaciones frecuentes funcione con unos pocos euros al mes en llamadas a modelos. Las cifras estiman el consumo. La calidad en español y el coste por pieza utilizable se comprobarán con una prueba comparativa.
 
+## Preferencias para retomar la elección
+
+- **Ministral 3 3B** interesa como candidato económico para redactar textos breves en español.
+- **GPT-6 Luna y Claude Haiku 5.5** son las referencias de texto que el operador quiere conservar en la comparación por su precio estimado y la confianza que le inspiran.
+- **FLUX.1 Schnell** interesa por el coste de las ilustraciones puntuales. Las publicaciones pueden ser solo texto y las tarjetas pueden componerse con plantilla.
+
+La elección y las pruebas de modelos se retoman después del primer envío desde el simulador a Mensajes guardados. Las tarifas, alternativas y escenarios de volumen quedan recogidos en este estudio.
+
 ## Qué delegar a un modelo
 
 | Trabajo | Diseño para el piloto |
@@ -52,9 +60,9 @@ Como ejemplo combinado, **Ministral 3 3B en tiempo real + 30 ilustraciones de un
 ## Prueba comparativa antes de activar modelos
 
 1. Preparar 20 encargos ficticios con resultado esperado y muestras anonimizadas del estilo del canal. Incluir ambigüedad entre equipos, zona horaria, aplazamientos, datos sin confirmar, duplicados, páginas incompletas, mensajes que desbordan una tarjeta y correcciones del operador.
-2. Ejecutar la plantilla, GPT-6 Luna, Ministral 3 3B y Nova Micro con las mismas entradas y al menos una repetición. La plantilla cubre el texto rutinario si alcanza la calidad acordada. Probar Haiku o DeepSeek si los primeros dejan una carencia concreta. Para las piezas creativas, comparar FLUX.1 Schnell y Grok Imagine Image con cinco briefs de prueba. Confirmar disponibilidad, condiciones de tratamiento, región, retención y autenticación antes de usar datos reales.
+2. Ejecutar la plantilla, Ministral 3 3B, GPT-6 Luna y Claude Haiku 5.5 con las mismas entradas y al menos una repetición. La plantilla cubre el texto rutinario si alcanza la calidad acordada. Nova Micro y DeepSeek quedan como alternativas de contraste. Para las piezas creativas, comparar FLUX.1 Schnell y Grok Imagine Image con cinco briefs de prueba. Confirmar disponibilidad, condiciones de tratamiento, región, retención y autenticación antes de usar datos reales.
 3. Medir JSON válido, coincidencia de hechos y referencias, tono, claridad, porcentaje de textos utilizables con pocos cambios, latencia y coste mediano y percentil 95 por encargo. Medir el coste por pieza aprobable incluyendo regeneraciones. Para el piloto, exigir **cero hechos inventados y cero enlaces no autorizados** en el conjunto de prueba. Una salida inválida queda bloqueada y pasa a revisión.
 4. Propuesta de tope inicial de **2 €/mes de IA por espacio**, pendiente de acordar con el operador. Reservar un máximo antes de llamar, sumar reintentos e imágenes y conciliar contra el dato devuelto por el proveedor. En el límite, generar con plantilla o dejar el paso pendiente para revisión, según la tarea.
 5. Registrar por intento el proveedor, modelo y tarifa, tokens de entrada, caché, salida y razonamiento que reporte, imágenes, coste estimado y resultado. Evitar contar de nuevo los subtotales incluidos en la salida o entrada. Mostrar por agente, encargo y mes el coste estimado, los consumos desconocidos y el total facturado cuando se pueda conciliar.
 
-La primera comparación prioriza **plantilla, Luna, Ministral y Nova Micro**. Luna reduce el trabajo inicial de integración y los otros dos reducen el precio de generación síncrona. Las llamadas de prueba siguen pendientes. El precio publicado permite elegir candidatos y la prueba mide cuántas piezas pasan revisión.
+Las llamadas de prueba siguen pendientes. El precio publicado permite elegir candidatos y la prueba mide cuántas piezas pasan revisión.

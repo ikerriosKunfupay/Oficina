@@ -21,6 +21,10 @@ Oficina convierte un único encargo o una rutina en una entrega revisable. El ob
 | [Preview de `dev`](https://oficina-git-dev-ikerrios-3912s-projects.vercel.app) | Preview protegida por Vercel con Supabase local y datos ficticios. Se verificaron el inicio de sesión y los tres puestos tras renovar el túnel. Depende de Supabase y del túnel temporal de Cloudflare en el Mac. Si Cloudflare retira el túnel, hay que renovar la conexión de Preview y verificar el inicio de sesión otra vez. |
 | [Localhost](http://127.0.0.1:3000) | La [guía de arranque](docs/GUIA-PERSONAS.md#desarrollo-local) explica cómo iniciar Supabase, la web y el worker de prueba. |
 
+## Siguiente hito
+
+Completar en localhost un encargo manual de fútbol ficticio usando Analista, Editor y Revisor con el simulador. Desde la entrega, el operador aprueba la versión y ordena su envío por el worker. Primero se comprueba el despacho simulado. Después, con una cuenta de prueba autorizada, el texto aprobado debe aparecer una sola vez en Mensajes guardados y Oficina debe registrar su versión, estado e identificador de Telegram. [Alcance del primer envío](PLAN.md#primer-envío-de-prueba)
+
 ## Próximas tareas en orden
 
 ### 1. Abrir la oficina de producción al primer operador
@@ -34,7 +38,6 @@ Oficina convierte un único encargo o una rutina en una entrega revisable. El ob
 - [x] Comparar tarifas oficiales de texto e imagen y dejar escenarios de consumo. [Estudio de IA](docs/ESTUDIO-IA.md)
 - [ ] Acordar el piloto de fútbol con texto y tarjeta de plantilla opcional. Reunir ejemplos anonimizados y una jornada tipo. Fijar quién revisa, la cuenta de prueba de Guardados y el horario de la rutina.
 - [ ] Acordar con el responsable de Metrika una interfaz autorizada de solo lectura y validar con una muestra la cobertura de la liga, los campos, el uso editorial permitido y la procedencia. Preparar el mismo contrato con datos ficticios.
-- [ ] Comparar plantilla, GPT-6 Luna, Ministral 3 3B y Nova Micro en los casos del estudio. Para ilustraciones, comparar FLUX.1 Schnell y Grok Imagine Image. Medir exactitud, estilo, tiempo y coste por pieza aprobable. Confirmar el tope de IA antes de usar datos reales.
 - [ ] Confirmar la ventana de actividad, la cadencia del canal y la proporción de publicaciones que necesitan imágenes generadas. Se ha estimado el escenario de una publicación cada 20–30 minutos y se propone preparar lotes aprobables. [Escenarios de coste](docs/ESTUDIO-IA.md)
 - [ ] Decidir cómo mantener una base de pruebas accesible de forma estable. La cuota gratuita de Supabase impidió crear el segundo proyecto en el último intento. La preview actual utiliza el túnel temporal como solución de pruebas.
 - [ ] Elegir y validar un alojamiento continuo para el worker. Probar primero el simulador, el reinicio y la recuperación de encargos. Verificar que la cola avanza con el Mac apagado antes de habilitar una rutina real.
@@ -43,6 +46,7 @@ Oficina convierte un único encargo o una rutina en una entrega revisable. El ob
 ### 3. Completar el recorrido hasta Mensajes guardados
 
 - [x] Registrar la preferencia del operador por usar la API de Telegram con una sesión autorizada para enviar a Mensajes guardados. [Entrega en Telegram](PLAN.md#entrega-en-telegram)
+- [ ] Completar el primer envío de texto aprobado desde un encargo manual del simulador. Registrar el destino, la versión y la confirmación. Probar el doble clic y el resultado de envío incierto con datos ficticios.
 - [ ] Ejecutar desde un prompt manual o programado la cadena Buscador → Redacción y Diseño → Revisor con datos ficticios, fuentes y traspasos visibles. Conservar comentario, autor y versiones cuando se devuelva una entrega. Cambiar a Metrika tras autorizar el conector.
 - [ ] Añadir destino, calendario y registro de intentos. Vincular aprobación con versión exacta, destino y hora local. Cubrir reprogramación, cancelación y cambios de hora.
 - [ ] Validar por API un mensaje de texto y uno con adjunto en Guardados, desde una cuenta de prueba. Comprobar que un envío programado y confirmado por Telegram sale con el Mac apagado. Para el piloto continuo, verificar que el worker remoto genera y entrega un encargo nuevo con el Mac apagado. Guardar identificadores, mostrar errores y comprobar revocación.
@@ -64,6 +68,10 @@ Oficina convierte un único encargo o una rutina en una entrega revisable. El ob
 - [ ] Incorporar la configuración de departamentos, agentes, miembros, rutinas y destinos desde la interfaz según los flujos que se confirmen. Valorar la instalación como PWA y la actualización en tiempo real cuando la supervisión móvil lo requiera.
 - [ ] Confirmar el alcance de chat, voz, Redes, Soporte y Facturación antes de incorporarlos.
 
+## Selección de IA aplazada
+
+- [ ] Retomar tras el primer envío desde el simulador. Comparar plantilla, Ministral 3 3B, GPT-6 Luna y Claude Haiku 5.5 en los casos del estudio. Para ilustraciones puntuales, evaluar FLUX.1 Schnell. Medir exactitud, estilo, tiempo y coste por pieza aprobable, y confirmar el tope antes de activar modelos de pago. [Preferencias y estudio de IA](docs/ESTUDIO-IA.md#preferencias-para-retomar-la-elección)
+
 ## Cómo retomar y actualizar este archivo
 
 1. Lee este archivo al empezar y localiza el trabajo en la [arquitectura](docs/ARQUITECTURA.md), la [guía para IA](docs/GUIA-IA.md) o la documentación del área.
@@ -76,7 +84,7 @@ Oficina convierte un único encargo o una rutina en una entrega revisable. El ob
 
 Este bloque se genera con `pnpm docs:sync`.
 
-- Huella del repositorio `7a21bccc9924`.
+- Huella del repositorio `44f01c543b59`.
 - Migraciones de Supabase versionadas **6**.
 - Última migración [20261201122657_editorial_routines.sql](supabase/migrations/20261201122657_editorial_routines.sql).
 
