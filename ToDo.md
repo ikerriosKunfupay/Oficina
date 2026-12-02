@@ -35,6 +35,7 @@ Oficina convierte un único encargo o una rutina en una entrega revisable. El ob
 - [ ] Acordar el piloto de fútbol con texto y tarjeta de plantilla. Reunir ejemplos anonimizados y una jornada tipo. Fijar quién revisa, la cuenta de prueba de Guardados y el horario de la rutina.
 - [ ] Acordar con el responsable de Metrika una interfaz autorizada de solo lectura y validar con una muestra la cobertura de la liga, los campos, el uso editorial permitido y la procedencia. Preparar el mismo contrato con datos ficticios.
 - [ ] Comparar plantilla, GPT-6 Luna y Claude Haiku 5.5 en los casos del estudio. Medir exactitud, estilo, tiempo y coste por encargo. Confirmar el tope de IA antes de usar datos reales.
+- [ ] Confirmar la ventana de actividad y la cadencia del canal. Se ha estimado el escenario de una publicación cada 20–30 minutos y se propone preparar lotes aprobables. [Escenario de coste](docs/ESTUDIO-IA.md#cadencia-del-canal)
 - [ ] Decidir cómo mantener una base de pruebas accesible de forma estable. La cuota gratuita de Supabase impidió crear el segundo proyecto en el último intento. La preview actual utiliza el túnel temporal como solución de pruebas.
 - [ ] Elegir y validar un alojamiento continuo para el worker. Probar primero el simulador, el reinicio y la recuperación de encargos. Verificar que la cola avanza con el Mac apagado antes de habilitar una rutina real.
 - [ ] Ampliar CI a tipado, build, unitarias, migraciones, permisos SQL y Playwright. Verificar el aislamiento entre espacios y ejecutar las integraciones con proveedores simulados.
@@ -43,7 +44,7 @@ Oficina convierte un único encargo o una rutina en una entrega revisable. El ob
 
 - [ ] Ejecutar desde un prompt manual o programado la cadena Buscador → Redacción y Diseño → Revisor con datos ficticios, fuentes y traspasos visibles. Conservar comentario, autor y versiones cuando se devuelva una entrega. Cambiar a Metrika tras autorizar el conector.
 - [ ] Añadir destino, calendario y registro de intentos. Vincular aprobación con versión exacta, destino y hora local. Cubrir reprogramación, cancelación y cambios de hora.
-- [ ] Probar una sesión MTProto de una cuenta de prueba para enviar al propio Guardados. Un encargo manual y uno de rutina deben producir una entrega aprobable desde el móvil y llegar como texto, imagen y referencia de Oficina. Guardar identificadores, mostrar errores y comprobar revocación.
+- [ ] Comparar el procedimiento del equipo en Telegram Web con una sesión de usuario por API. Probar en una cuenta de prueba que un envío aceptado en la cola de Telegram se publica con el Mac apagado. Para el piloto continuo, verificar también que el worker remoto genera y entrega un encargo nuevo con el Mac apagado. Guardar identificadores, mostrar errores y comprobar revocación.
 - [ ] Verificar dobles aprobaciones, workers simultáneos, reinicios y envío con resultado incierto. El operador puede conciliar el resultado antes de reenviar.
 
 ### 4. Preparar la operación en producción
@@ -74,7 +75,7 @@ Oficina convierte un único encargo o una rutina en una entrega revisable. El ob
 
 Este bloque se genera con `pnpm docs:sync`.
 
-- Huella del repositorio `057edce6a427`.
+- Huella del repositorio `259769ebd828`.
 - Migraciones de Supabase versionadas **6**.
 - Última migración [20261201122657_editorial_routines.sql](supabase/migrations/20261201122657_editorial_routines.sql).
 

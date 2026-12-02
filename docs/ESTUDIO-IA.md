@@ -30,6 +30,17 @@ Usando el cambio de referencia de **1 EUR = 1,0907 USD** del 1 de diciembre de 2
 
 **Imágenes.** Una tarjeta de plantilla consume cero tokens de imagen. Gemini 3.1 Flash Lite Image sirve de referencia para arte creativo a **0,0336 USD** por salida de aproximadamente 1K. Treinta imágenes sumarían **1,01 USD** y trescientas **10,08 USD** solo en imagen de salida, antes de entradas, otras salidas y regeneraciones. La cantidad de imágenes generadas pesa más en estos escenarios que la redacción. [Precios de Gemini para imágenes](https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite-image)
 
+### Cadencia del canal
+
+Para una publicación cada **20–30 minutos** durante las 24 horas, la tabla estima el coste de generar un encargo nuevo por envío. Se mantienen los 30 días, los tokens por encargo y el cambio a euros del escenario anterior.
+
+| Cadencia | Publicaciones por día | Publicaciones al mes | Texto al mes |
+| --- | ---: | ---: | ---: |
+| Cada 30 minutos | 48 | 1.440 | 1,65 € |
+| Cada 20 minutos | 72 | 2.160 | 2,48 € |
+
+Con una imagen generada por publicación, el mismo volumen añade **44–67 € al mes** solo en salida de imagen a la tarifa de referencia. La cadencia de publicación puede ser independiente de la redacción. Preparar lotes aprobables, usar tarjetas de plantilla y consumir IA al crear o cambiar contenido mantiene el coste ligado al trabajo editorial. Enviar una pieza ya preparada consume cero tokens de IA. La ventana de actividad y el volumen real de redacción quedan por confirmar.
+
 ## Prueba comparativa antes de activar modelos
 
 1. Preparar 20 encargos ficticios con resultado esperado y muestras anonimizadas del estilo del canal. Incluir ambigüedad entre equipos, zona horaria, aplazamientos, datos sin confirmar, duplicados, páginas incompletas, mensajes que desbordan una tarjeta y correcciones del operador.
