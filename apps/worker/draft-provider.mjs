@@ -25,6 +25,37 @@ const openAIInstructions = {
   reviewer: "Comprueba el borrador recibido contra el encargo y devuelve el borrador íntegro, ya corregido, con las verificaciones pendientes al final.",
 };
 
+const simulatedSource = "Fuente: calendario simulado de Oficina.";
+const simulatedSchedule = [
+  "Jornada ficticia de fútbol",
+  "18:00 · Atlético de Muestra — Unión de Prueba",
+  "20:30 · Deportivo de Ejemplo — Ciudad Ficticia",
+].join("\n\n");
+
+function automaticSimulatedStep(job) {
+  if (job.role === "analyst") {
+    return {
+      body: `${simulatedSchedule}\n\n${simulatedSource}`,
+    };
+  }
+  if (job.role === "editor") {
+    return {
+      body: job.previousDraft
+        ? `${job.previousDraft}\n\n${simulatedSource}`
+        : job.priorBody.replace(`\n\n${simulatedSource}`, ""),
+    };
+  }
+  if (job.priorBody === `${simulatedSchedule}\n\n${simulatedSource}`) {
+    return { decision: "approved", body: "Comprobados el horario, los dos encuentros y la referencia al calendario simulado." };
+  }
+  return {
+    decision: "changes_requested",
+    body: job.priorBody === simulatedSchedule
+      ? "Añade la fuente del calendario simulado para que se pueda verificar el origen de los encuentros."
+      : "Comprueba los encuentros y sus horarios con el calendario simulado.",
+  };
+}
+
 function validateBody(text) {
   if (typeof text !== "string" || !text.trim() || Array.from(text.trim()).length > 5000) {
     throw new Error("InvalidDraft");
@@ -38,7 +69,10 @@ export function createDraftProvider(env, fetchResponse = fetch) {
     return {
       name,
       async run(job) {
-        return { body: validateBody(simulatedSteps[job.role](job).join("\n\n")), provider: name };
+        const draft = job.automaticReview
+          ? automaticSimulatedStep(job)
+          : { body: simulatedSteps[job.role](job).join("\n\n") };
+        return { ...draft, body: validateBody(draft.body), provider: name };
       },
     };
   }

@@ -91,6 +91,7 @@ button:disabled { cursor: default; opacity: .63; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: .55rem; }
 .task-form { display: grid; gap: .62rem; margin-top: .85rem; }
 .task-form label, .login-form label, .review-controls label { font-size: .91rem; font-weight: 750; }
+.task-automation { display: flex; align-items: center; gap: .55rem; }
 input, textarea {
   width: 100%;
   min-width: 0;

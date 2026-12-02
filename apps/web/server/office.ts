@@ -7,7 +7,7 @@ import { serverClient } from "./supabase";
 export type OfficeFilters = { agent?: string; task?: string; date?: string };
 
 const taskFields = "id, agent_id, brief, status, created_at, routine_id, routine_day";
-const reviewFields = "id, status, artifacts(artifact_versions(body, version, artifact_reviews(decision, comment, created_at))), runs(id, run_steps(agent_id, position, status, result_body, provider))";
+const reviewFields = "id, status, automatic_review, artifacts(artifact_versions(body, version, artifact_reviews(decision, comment, created_at, reviewer_agent_id, saved_message_deliveries(id, simulated_at)))), runs(id, run_steps(agent_id, position, status, result_body, provider))";
 
 export async function loadOffice(filters: OfficeFilters) {
   const client = await serverClient();
@@ -39,7 +39,7 @@ export async function loadOffice(filters: OfficeFilters) {
     client.from("run_steps").select("run_id, position, agent_id, completed_at, runs(task_id)", { count: "exact" })
       .eq("workspace_id", workspace.id).eq("status", "completed").gte("completed_at", from).lt("completed_at", to)
       .order("completed_at", { ascending: false }).limit(14),
-    client.from("office_routines").select("id, brief, local_time, enabled")
+    client.from("office_routines").select("id, brief, local_time, enabled, automatic_review")
       .eq("workspace_id", workspace.id).maybeSingle(),
     client.from("tasks").select("id, agent_id, status").eq("workspace_id", workspace.id).not("routine_id", "is", null)
       .gte("created_at", from).lt("created_at", to)

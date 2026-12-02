@@ -8,7 +8,7 @@ import { runRoutine, saveRoutine } from "@/server/routines";
 
 const defaultBrief = "Prepara un resumen de la jornada ficticia. Ordena el material y señala los datos que la mesa editorial debe comprobar.";
 
-type Routine = { id: string; local_time: string; brief: string; enabled: boolean };
+type Routine = { id: string; local_time: string; brief: string; enabled: boolean; automatic_review: boolean };
 type RoutineTask = { id: string; agent_id: string; status: string };
 
 function RunRoutineForm({ routineId, initialRequestId }: { routineId: string; initialRequestId: string }) {
@@ -59,6 +59,10 @@ export function OfficeRoutine({ workspaceId, routine, recentTask, canEdit, day, 
             <label>Hora diaria <input name="localTime" type="time" required defaultValue={hour ?? "07:00"} /></label>
             <label className="routine-toggle">
               <input name="enabled" type="checkbox" defaultChecked={routine?.enabled ?? false} /> Activar rutina
+            </label>
+            <label className="routine-toggle">
+              <input name="automaticReview" type="checkbox" defaultChecked={routine?.automatic_review ?? false} />
+              Revisión y envío automáticos (simulados)
             </label>
           </div>
           <label htmlFor="routine-brief">Encargo habitual</label>

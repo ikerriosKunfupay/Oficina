@@ -105,6 +105,52 @@ test("un borrador se devuelve, se edita y se aprueba desde la entrega", async ({
   await expect(page).toHaveURL(/\/login$/);
 });
 
+test("los agentes corrigen, aprueban y simulan el envío sin intervención", async ({ page }) => {
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Entrar con cuenta de prueba" }).click();
+  const form = page.getByRole("region", { name: "Nuevo encargo" });
+  await form.getByRole("button", { name: "Usar ejemplo" }).click();
+  await form.getByRole("checkbox", { name: "Revisión y envío automáticos (simulados)" }).check();
+  await form.getByRole("button", { name: "Crear encargo" }).click();
+
+  const delivery = page.getByRole("region", { name: "Entrega", exact: true });
+  await expect(delivery.getByText("Envío simulado a Guardados completado", { exact: true }))
+    .toBeVisible({ timeout: 20_000 });
+  await expect(delivery.getByText(/Aprobada por Revisor el/)).toBeVisible();
+  await expect(delivery.getByText("Publicador · Versión 2", { exact: true })).toBeVisible();
+  await expect(delivery.getByText("Fuente: calendario simulado de Oficina.", { exact: true })).toBeVisible();
+  await expect(delivery.getByRole("button", { name: "Aprobar versión" })).toHaveCount(0);
+  const receipt = await delivery.getByText(/Referencia de prueba/).textContent();
+  await page.reload();
+  await expect(delivery.getByText(receipt!, { exact: true })).toBeVisible();
+  await delivery.getByText("Versiones anteriores (1)", { exact: true }).click();
+  await delivery.getByText("Versión 1 · Cambios solicitados", { exact: true }).click();
+  await expect(delivery.getByText(/Añade la fuente del calendario simulado/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+});
+
+test("una rutina conserva el flujo automático al ejecutarse", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile", "La rutina de prueba se configura una vez.");
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Entrar con cuenta de prueba" }).click();
+  const routine = page.getByRole("region", { name: "Rutina editorial" });
+  await routine.getByLabel("Encargo habitual").fill("Prepara el resumen ficticio de la rutina de prueba.");
+  await routine.getByRole("checkbox", { name: "Activar rutina" }).uncheck();
+  await routine.getByRole("checkbox", { name: "Revisión y envío automáticos (simulados)" }).check();
+  await routine.getByRole("button", { name: "Guardar rutina" }).click();
+  await expect(routine.getByText("Rutina guardada.", { exact: true })).toBeVisible();
+  await routine.getByRole("button", { name: "Ejecutar ahora" }).click();
+  await expect(page).toHaveURL(/task=[0-9a-f-]{36}#plano$/);
+  const taskId = new URL(page.url()).searchParams.get("task");
+  await expect(routine.getByRole("link", { name: "Ver encargo de la fecha" })).toHaveAttribute("href", new RegExp(`task=${taskId}`));
+
+  const delivery = page.getByRole("region", { name: "Entrega", exact: true });
+  await expect(delivery.getByText("Envío simulado a Guardados completado", { exact: true }))
+    .toBeVisible({ timeout: 20_000 });
+  await expect(delivery.getByText(/Aprobada por Revisor el/)).toBeVisible();
+  await expect(routine.getByRole("checkbox", { name: "Revisión y envío automáticos (simulados)" })).toBeChecked();
+});
+
 test("el panel separa la actividad y los encargos por fecha", async ({ page }) => {
   await page.goto("/login");
   await page.getByRole("button", { name: "Entrar con cuenta de prueba" }).click();

@@ -28,6 +28,7 @@ export async function saveRoutine(_previous: RoutineState, values: FormData): Pr
     p_local_time: localTime,
     p_brief: brief,
     p_enabled: values.get("enabled") === "on",
+    p_automatic_review: values.get("automaticReview") === "on",
   });
   if (error?.code === "42501") return { error: "Tu cuenta no tiene acceso para configurar esta rutina." };
   if (error) return { error: "No se pudo guardar la rutina. Vuelve a intentarlo." };

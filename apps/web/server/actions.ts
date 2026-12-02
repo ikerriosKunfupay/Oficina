@@ -48,6 +48,7 @@ export async function createTask(_previous: FormState, values: FormData): Promis
     p_request_id: requestId,
     p_agent_id: agentId,
     p_brief: brief,
+    p_automatic_review: values.get("automaticReview") === "on",
   });
   if (error?.code === "42501") return { error: "Tu cuenta no tiene acceso para crear este encargo." };
   if (error?.code === "23505") return { error: "Ya existe un encargo para este intento. Actualiza la página." };

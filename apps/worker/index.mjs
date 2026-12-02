@@ -11,6 +11,7 @@ const db = createClient(url, workerKey, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 const provider = createDraftProvider(process.env);
+const simulation = provider.name === "simulated" ? provider : createDraftProvider({});
 
 let stopping = false;
 let nextRoutineCheck = 0;
@@ -29,6 +30,13 @@ while (!stopping) {
     } catch (error) {
       console.error("Las rutinas se volverán a consultar.", error.code ?? error.name);
     }
+    try {
+      const { data: receipt, error } = await db.rpc("simulate_office_saved_message");
+      if (error) throw error;
+      if (receipt) console.info("Publicador confirmó un envío simulado a Guardados:", receipt);
+    } catch (error) {
+      console.error("Los envíos simulados se volverán a consultar.", error.code ?? error.name);
+    }
   }
 
   try {
@@ -39,8 +47,20 @@ while (!stopping) {
       continue;
     }
 
-    if (provider.name === "simulated") await sleep(1400);
-    const draft = await provider.run(job);
+    const jobProvider = job.automaticReview ? simulation : provider;
+    if (jobProvider.name === "simulated") await sleep(1400);
+    const draft = await jobProvider.run(job);
+    if (job.automaticReview && job.role === "reviewer") {
+      const { data: completed, error: reviewError } = await db.rpc("finish_office_automatic_review", {
+        p_run_id: job.runId,
+        p_lease: job.lease,
+        p_decision: draft.decision,
+        p_note: draft.body,
+      });
+      if (reviewError) throw reviewError;
+      if (completed) console.info(`${job.agentName} registró su decisión en ${job.runId}`);
+      continue;
+    }
     const { data: completed, error: finishError } = await db.rpc("finish_office_step", {
       p_run_id: job.runId,
       p_lease: job.lease,

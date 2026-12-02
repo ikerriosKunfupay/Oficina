@@ -82,6 +82,7 @@ export type Database = {
           comment: string | null
           created_at: string
           decision: string
+          reviewer_agent_id: string | null
           reviewer_id: string | null
           version: number
           workspace_id: string
@@ -91,6 +92,7 @@ export type Database = {
           comment?: string | null
           created_at?: string
           decision: string
+          reviewer_agent_id?: string | null
           reviewer_id?: string | null
           version: number
           workspace_id: string
@@ -100,11 +102,19 @@ export type Database = {
           comment?: string | null
           created_at?: string
           decision?: string
+          reviewer_agent_id?: string | null
           reviewer_id?: string | null
           version?: number
           workspace_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "artifact_reviews_workspace_id_reviewer_agent_id_fkey"
+            columns: ["workspace_id", "reviewer_agent_id"]
+            isOneToOne: false
+            referencedRelation: "agents"
+            referencedColumns: ["workspace_id", "id"]
+          },
           {
             foreignKeyName: "artifact_reviews_workspace_id_artifact_id_version_fkey"
             columns: ["workspace_id", "artifact_id", "version"]
@@ -206,6 +216,7 @@ export type Database = {
       }
       office_routines: {
         Row: {
+          automatic_review: boolean
           brief: string
           enabled: boolean
           id: string
@@ -214,6 +225,7 @@ export type Database = {
           workspace_id: string
         }
         Insert: {
+          automatic_review?: boolean
           brief: string
           enabled?: boolean
           id?: string
@@ -222,6 +234,7 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          automatic_review?: boolean
           brief?: string
           enabled?: boolean
           id?: string
@@ -355,8 +368,44 @@ export type Database = {
           },
         ]
       }
+      saved_message_deliveries: {
+        Row: {
+          artifact_id: string
+          created_at: string
+          id: string
+          simulated_at: string | null
+          version: number
+          workspace_id: string
+        }
+        Insert: {
+          artifact_id: string
+          created_at?: string
+          id?: string
+          simulated_at?: string | null
+          version: number
+          workspace_id: string
+        }
+        Update: {
+          artifact_id?: string
+          created_at?: string
+          id?: string
+          simulated_at?: string | null
+          version?: number
+          workspace_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_message_deliveries_workspace_id_artifact_id_version_fkey"
+            columns: ["workspace_id", "artifact_id", "version"]
+            isOneToOne: true
+            referencedRelation: "artifact_reviews"
+            referencedColumns: ["workspace_id", "artifact_id", "version"]
+          },
+        ]
+      }
       tasks: {
         Row: {
+          automatic_review: boolean
           agent_id: string
           agent_version: number
           brief: string
@@ -370,6 +419,7 @@ export type Database = {
           workspace_id: string
         }
         Insert: {
+          automatic_review?: boolean
           agent_id: string
           agent_version: number
           brief: string
@@ -383,6 +433,7 @@ export type Database = {
           workspace_id: string
         }
         Update: {
+          automatic_review?: boolean
           agent_id?: string
           agent_version?: number
           brief?: string
@@ -437,10 +488,14 @@ export type Database = {
     Functions: {
       claim_office_run: { Args: never; Returns: Json }
       create_office_task: {
-        Args: { p_agent_id: string; p_brief: string; p_request_id: string }
+        Args: { p_agent_id: string; p_automatic_review?: boolean; p_brief: string; p_request_id: string }
         Returns: string
       }
       enqueue_due_office_routines: { Args: never; Returns: number }
+      finish_office_automatic_review: {
+        Args: { p_decision: string; p_lease: string; p_note: string; p_run_id: string }
+        Returns: boolean
+      }
       finish_office_step: {
         Args: {
           p_body: string
@@ -468,9 +523,10 @@ export type Database = {
         Returns: string
       }
       save_office_routine: {
-        Args: { p_brief: string; p_enabled: boolean; p_local_time: string; p_workspace_id: string }
+        Args: { p_automatic_review?: boolean; p_brief: string; p_enabled: boolean; p_local_time: string; p_workspace_id: string }
         Returns: string
       }
+      simulate_office_saved_message: { Args: never; Returns: string }
     }
     Enums: {
       [_ in never]: never

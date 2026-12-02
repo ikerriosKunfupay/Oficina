@@ -18,6 +18,9 @@ export function TaskForm({ agentId, initialRequestId }: { agentId: string; initi
       <textarea id="brief" name="brief" rows={5} value={brief} required minLength={12} maxLength={2000}
         placeholder="Describe qué necesitas y en qué formato."
         onChange={(event) => setBrief(event.currentTarget.value)} />
+      <label className="routine-toggle task-automation">
+        <input name="automaticReview" type="checkbox" /> Revisión y envío automáticos (simulados)
+      </label>
       {state.error && <p className="form-error" role="alert">{state.error}</p>}
       <div className="form-buttons">
         <button className="primary" disabled={pending}>

@@ -9,6 +9,7 @@ Oficina convierte un único encargo o una rutina en una entrega revisable. El ob
 - [x] Plano isométrico, navegación móvil, selector de fecha y actividad. Fichas de Analista, Editor y Revisor con entregas, encargos, registro e instrucciones.
 - [x] Encargos manuales y rutina diaria con horario local, pausa y ejecución manual. El worker encadena Analista, Editor y Revisor y guarda sus aportaciones. Hay un proveedor simulado y un adaptador para OpenAI.
 - [x] Edición, solicitud de cambios y aprobación de versiones de texto. La solicitud de cambios queda registrada para revisión.
+- [x] Modo de prueba automático para encargos nuevos y rutinas. El Revisor devuelve o aprueba la versión del Editor. El Publicador registra un único envío simulado de la versión aprobada.
 - [x] Proyecto en Vercel con Production desde `main` y Preview desde `dev`. Comprobación documental en GitHub Actions y suites locales de pruebas unitarias, Playwright y PostgreSQL.
 
 ## Entornos
@@ -23,9 +24,10 @@ Oficina convierte un único encargo o una rutina en una entrega revisable. El ob
 
 ## Siguiente hito
 
-Completar el primer flujo de aprobación entre agentes en localhost. El Editor redacta, el Revisor aprueba la versión o la devuelve con un motivo, y el Publicador envía lo aprobado al destino autorizado. Primero se prueba con el simulador. Después, con una cuenta de prueba autorizada, el texto debe aparecer una sola vez en Mensajes guardados y Oficina debe registrar quién lo aprobó, la versión y su identificador de Telegram. [Alcance del primer envío](PLAN.md#primer-envío-de-prueba)
+Conectar el Publicador a la API de Telegram con una cuenta de prueba autorizada. El texto exacto que aprueba el Revisor debe aparecer una sola vez en Mensajes guardados. Oficina debe conservar el identificador de Telegram y mostrar el resultado de un envío confirmado o pendiente de conciliar. [Alcance del primer envío](PLAN.md#primer-envío-de-prueba)
 
 - [x] Verificado el 2 de diciembre de 2026 con Playwright en escritorio y móvil. Un encargo ficticio recorre Analista, Editor y Revisor con el simulador. Se solicita una corrección, se guarda una nueva versión y la aprobación manual actual se conserva al recargar. [Prueba del recorrido](tests/e2e/first-delivery.spec.ts)
+- [x] Verificado el flujo automático simulado en escritorio y móvil, la ejecución de una rutina y su ocurrencia programada. Con dos workers, la ocurrencia aprobó la versión 2 y registró una sola confirmación. Las pruebas SQL cubrieron el bloqueo incorrecto, la repetición y el aislamiento entre oficinas. Se comprobó el esquema desde cero y al actualizar una instancia local que ya tenía aprobaciones manuales.
 
 ## Próximas tareas en orden
 
@@ -49,8 +51,9 @@ Completar el primer flujo de aprobación entre agentes en localhost. El Editor r
 
 - [x] Registrar la preferencia del operador por usar la API de Telegram con una sesión autorizada para enviar a Mensajes guardados. [Entrega en Telegram](PLAN.md#entrega-en-telegram)
 - [x] Definir que un agente distinto del autor aprueba la versión para Guardados. El Revisor decide y el Publicador ejecuta el envío.
-- [ ] Probar con el simulador que el Revisor aprueba la versión del Editor o la devuelve con un motivo. La versión corregida pasa de nuevo por el Revisor.
-- [ ] Completar el primer envío de texto del Publicador. Registrar el agente que aprobó, el destino, la versión y la confirmación. Probar una aprobación repetida y un resultado de envío incierto con datos ficticios.
+- [x] Probar con el simulador que el Revisor devuelve la primera versión con un motivo y aprueba la corrección. La versión anterior queda visible en el historial.
+- [x] Registrar el primer despacho simulado del Publicador. La confirmación conserva agente, versión y referencia de prueba. Se verificó que una aprobación repetida no encola otro despacho.
+- [ ] Implementar el adaptador de Telegram con el destino privado autorizado. Probar recepción, errores confirmados y conciliación de un resultado incierto con una cuenta de prueba.
 - [ ] Ejecutar desde un prompt manual o programado la cadena Buscador → Redacción y Diseño → Revisor con datos ficticios, fuentes y traspasos visibles. Conservar comentario, autor y versiones cuando se devuelva una entrega. Cambiar a Metrika tras autorizar el conector.
 - [ ] Añadir destino, calendario y registro de intentos. Vincular aprobación con versión exacta, destino y hora local. Cubrir reprogramación, cancelación y cambios de hora.
 - [ ] Validar por API un mensaje de texto y uno con adjunto en Guardados, desde una cuenta de prueba. Comprobar que un envío programado y confirmado por Telegram sale con el Mac apagado. Para el piloto continuo, verificar que el worker remoto genera y entrega un encargo nuevo con el Mac apagado. Guardar identificadores, mostrar errores y comprobar revocación.
@@ -74,7 +77,7 @@ Completar el primer flujo de aprobación entre agentes en localhost. El Editor r
 
 ## Selección de IA aplazada
 
-- [ ] Retomar tras el primer envío desde el simulador. Comparar plantilla, Ministral 3 3B, GPT-6 Luna y Claude Haiku 5.5 en los casos del estudio. Para ilustraciones puntuales, evaluar FLUX.1 Schnell. Medir exactitud, estilo, tiempo y coste por pieza aprobable, y confirmar el tope antes de activar modelos de pago. [Preferencias y estudio de IA](docs/ESTUDIO-IA.md#preferencias-para-retomar-la-elección)
+- [ ] Retomar tras el primer envío real de datos ficticios a Guardados. Comparar plantilla, Ministral 3 3B, GPT-6 Luna y Claude Haiku 5.5 en los casos del estudio. Para ilustraciones puntuales, evaluar FLUX.1 Schnell. Medir exactitud, estilo, tiempo y coste por pieza aprobable, y confirmar el tope antes de activar modelos de pago. [Preferencias y estudio de IA](docs/ESTUDIO-IA.md#preferencias-para-retomar-la-elección)
 
 ## Cómo retomar y actualizar este archivo
 
@@ -88,8 +91,8 @@ Completar el primer flujo de aprobación entre agentes en localhost. El Editor r
 
 Este bloque se genera con `pnpm docs:sync`.
 
-- Huella del repositorio `97137b9a4223`.
-- Migraciones de Supabase versionadas **6**.
-- Última migración [20261201122657_editorial_routines.sql](supabase/migrations/20261201122657_editorial_routines.sql).
+- Huella del repositorio `d5354d14dced`.
+- Migraciones de Supabase versionadas **7**.
+- Última migración [20261202115130_automated_saved_messages.sql](supabase/migrations/20261202115130_automated_saved_messages.sql).
 
 <!-- inventario:fin -->

@@ -14,6 +14,8 @@ Oficina usa Next.js para las operaciones web, un proceso Node.js para el trabajo
 | Arrancar una rutina a su hora | El worker consulta `enqueue_due_office_routines` cada cinco segundos cuando está disponible. PostgreSQL registra la ocurrencia y la encola en la misma transacción. |
 | Procesar un paso | [Worker](../apps/worker/index.mjs) reclama trabajo con `claim_office_run` y confirma el resultado con `finish_office_step`. PostgreSQL comprueba la vigencia del bloqueo y programa el siguiente paso o abre la entrega para revisión. |
 | Revisar la entrega | `review_office_delivery` comprueba la versión y el estado. Editar crea otra versión, pedir cambios guarda un comentario y aprobar registra la decisión. |
+| Decidir en el modo automático | `finish_office_automatic_review` verifica el bloqueo y registra en `artifact_reviews` al agente Revisor. La versión conserva el texto exacto del Editor. Una primera devolución encola otra redacción y revisión con el mismo equipo. Al llegar a una segunda devolución, el encargo conserva el motivo y queda en cambios solicitados. |
+| Registrar un despacho simulado | La aprobación automática y la entrada en `saved_message_deliveries` se guardan juntas. El Publicador consulta `simulate_office_saved_message` y registra una confirmación simulada para una sola versión. Las dos operaciones están reservadas al worker. |
 | Personalizar un agente | La acción de la ficha actualiza `agents.nickname`. Las políticas de PostgreSQL aplican los permisos y limitan la escritura a la columna del mote. |
 
 Las funciones SQL viven en [`supabase/migrations/`](../supabase/migrations). El modelo separa el encargo (`tasks`), la ejecución (`runs`, `run_steps`) y la entrega versionada (`artifacts`, `artifact_versions`, `artifact_reviews`).
@@ -26,7 +28,11 @@ La ficha reconstruye el historial con esos mismos registros. Los encargos incluy
 
 La pausa detiene futuros encargos automáticos. **Ejecutar ahora** permite probar la plantilla en pausa y conserva su propio identificador de solicitud. Si el worker estuvo apagado, al volver puede recoger la ocurrencia del día en curso. Si se cambia la hora o se activa una rutina después de su hora prevista, se espera a la siguiente fecha. En los cambios de hora se aplica la conversión de PostgreSQL para la zona del espacio.
 
-La [prueba de PostgreSQL](../supabase/tests/editorial_routines.test.sql) comprueba permisos, aislamiento, pausa, las tres etapas y la repetición sin duplicados. Se ejecuta con `pnpm exec supabase test db`.
+El modo automático es una propiedad del encargo. Los encargos de rutina toman el valor guardado al crearse. Los encargos anteriores conservan el modo manual. El trabajo automático usa la jornada ficticia y el simulador, incluso cuando el worker tiene configurado un proveedor de texto para los demás encargos. El primer borrador de la demo omite la referencia al calendario para probar la devolución y su corrección.
+
+El despacho simulado confirma la fila en una sola transacción, con `skip locked` para consumidores simultáneos. La referencia que se muestra en pantalla es el identificador de esa fila. El adaptador de Telegram y la conciliación de respuestas externas quedan para la prueba con la cuenta autorizada.
+
+Las pruebas de [rutina](../supabase/tests/editorial_routines.test.sql) y [despacho](../supabase/tests/automated_saved_messages.test.sql) cubren herencia del modo, permisos, aislamiento, pausa, devolución, bloqueo y repetición sin duplicados. Se ejecutan con `pnpm exec supabase test db`.
 
 ## Acceso y datos de prueba
 
@@ -50,7 +56,7 @@ La [guía para personas](GUIA-PERSONAS.md) explica la configuración local y la 
 
 Este bloque se genera con `pnpm docs:sync`.
 
-Huella del código `56d4f1c289e6`
+Huella del código `cafe570ef7bd`
 
 - [`apps/web/lib/agent-profile.ts`](../apps/web/lib/agent-profile.ts)
 - [`apps/web/lib/office-day.ts`](../apps/web/lib/office-day.ts)
@@ -76,6 +82,7 @@ Huella del código `56d4f1c289e6`
 - [`supabase/migrations/20261201103256_agent_display_names.sql`](../supabase/migrations/20261201103256_agent_display_names.sql)
 - [`supabase/migrations/20261201110336_collaborator_readonly.sql`](../supabase/migrations/20261201110336_collaborator_readonly.sql)
 - [`supabase/migrations/20261201122657_editorial_routines.sql`](../supabase/migrations/20261201122657_editorial_routines.sql)
+- [`supabase/migrations/20261202115130_automated_saved_messages.sql`](../supabase/migrations/20261202115130_automated_saved_messages.sql)
 - [`supabase/seed.sql`](../supabase/seed.sql)
 - [`supabase/supabase.lock`](../supabase/supabase.lock)
 

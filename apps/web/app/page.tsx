@@ -47,13 +47,16 @@ export default async function Office({
 
   const [draft, ...olderVersions] = (selected?.artifacts?.artifact_versions ?? [])
     .toSorted((left, right) => right.version - left.version);
-  const steps = (selected?.runs?.run_steps ?? []).toSorted((left, right) => left.position - right.position);
+  const steps = (selected?.runs?.run_steps ?? []).toSorted((left, right) => right.position - left.position);
   const agentStep = steps.find((step) => step.agent_id === agent?.id);
   const decision = draft?.artifact_reviews;
+  const reviewer = agents?.find((item) => item.id === decision?.reviewer_agent_id);
+  const savedMessage = decision?.saved_message_deliveries;
   const formatDate = new Intl.DateTimeFormat("es-ES", {
     dateStyle: "medium", timeStyle: "short", timeZone,
   });
-  const waiting = Boolean(tasks?.some((task) => isPending(task.status)) || (selected && isPending(selected.status)));
+  const waiting = Boolean(tasks?.some((task) => isPending(task.status))
+    || (selected && isPending(selected.status)) || (savedMessage && !savedMessage.simulated_at));
 
   return (
     <div className="office-layout">
@@ -136,7 +139,8 @@ export default async function Office({
               {draft ? <>
                 <p className="version">{selected?.status !== "approved" && "Borrador · "}Versión {draft.version}</p>
                 {decision && <div className={`review-decision ${decision.decision}`}>
-                  <p>{decision.decision === "approved" ? "Aprobada el" : "Cambios solicitados el"}{" "}
+                  <p>{decision.decision === "approved" ? "Aprobada" : "Cambios solicitados"}
+                    {reviewer && ` por ${reviewer.name}`} el{" "}
                     <time dateTime={decision.created_at}>{formatDate.format(new Date(decision.created_at))}</time>
                   </p>
                   {decision.comment && <p>{decision.comment}</p>}
@@ -148,7 +152,12 @@ export default async function Office({
                   : "El borrador aparecerá aquí cuando el agente termine."}</p>
                 : <p>Cuando crees un encargo, aquí aparecerá su borrador.</p>}
             </div>
-            {draft && selected && canEdit && (
+            {savedMessage && <div className="review-decision approved" role="status">
+              <p>{savedMessage.simulated_at ? "Envío simulado a Guardados completado" : "Envío simulado a Guardados en cola"}</p>
+              <p>Publicador · Versión {draft.version}</p>
+              {savedMessage.simulated_at && <p>Referencia de prueba {savedMessage.id}</p>}
+            </div>}
+            {draft && selected && canEdit && !selected.automatic_review && (
               <ReviewControls key={`${selected.id}:${draft.version}:${selected.status}`}
                 delivery={{ taskId: selected.id, status: selected.status, version: draft.version, body: draft.body }} />
             )}

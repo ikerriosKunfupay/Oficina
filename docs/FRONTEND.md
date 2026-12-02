@@ -19,8 +19,9 @@ La interfaz está en Next.js y React. Usa CSS y un lienzo para dibujar el plano.
 - La fecha filtra encargos y aportaciones según la zona horaria del espacio, también en días con cambio de hora. La URL conserva fecha, agente y encargo al navegar.
 - El mapa, la lista y el flujo muestran los estados que devuelve el servidor. El mote aparece junto al puesto. El formulario puede asignarlo o quitarlo.
 - La entrega muestra la versión más reciente y su historial. Si otra persona cambia la entrega mientras se revisa, el formulario pide cargar la versión actual.
+- **Revisión y envío automáticos (simulados)** se puede elegir en **Nuevo encargo** o guardar en **Rutina editorial**. La entrega muestra quién decidió, las versiones devueltas y la confirmación simulada del Publicador. El mapa muestra el último paso de cada agente cuando hay una corrección.
 - El panel ofrece estados de lectura, vacío, fallo y trabajo pendiente. En móvil, la navegación baja a Plano, Agentes, Entregas o Actividad.
-- El historial etiqueta los encargos de rutina como programados o manuales. Una rutina activa del día actual refresca el panel para que aparezca el encargo generado por el worker.
+- El historial etiqueta los encargos de rutina como programados o manuales. El panel refresca cuando hay una rutina activa del día, trabajo en curso o un despacho simulado en cola.
 - **Ver ficha** abre el historial del puesto seleccionado. La sección y la página tienen URL propia. **Volver al plano** recupera la fecha y el encargo que estaban abiertos.
 
 Verifica el cambio con teclado y en móvil. [Pruebas de navegador](../tests/e2e/first-delivery.spec.ts) cubre el flujo editorial, la fecha, los motes y el acceso de lectura. [Guía para personas](GUIA-PERSONAS.md) recoge los comandos.
@@ -31,7 +32,7 @@ Verifica el cambio con teclado y en móvil. [Pruebas de navegador](../tests/e2e/
 
 Este bloque se genera con `pnpm docs:sync`.
 
-Huella del código `eb2a26db1c79`
+Huella del código `f17ebed3e882`
 
 - [`apps/web/app/agentes/[agentId]/not-found.tsx`](../apps/web/app/agentes/%5BagentId%5D/not-found.tsx)
 - [`apps/web/app/agentes/[agentId]/page.tsx`](../apps/web/app/agentes/%5BagentId%5D/page.tsx)

@@ -10,6 +10,8 @@ Oficina es un panel donde puedes encargar un borrador, seguir el trabajo de tres
 4. En **Entrega** puedes editar el texto, pedir cambios o aprobar la versión actual. Cada edición crea otra versión. **Versiones anteriores** conserva el historial.
 5. Usa el selector de fecha para consultar actividad de otro día. En móvil puedes ir a Plano, Agentes, Entregas o Actividad desde la barra inferior.
 
+Para probar el recorrido automático, marca **Revisión y envío automáticos (simulados)** antes de crear el encargo. El Revisor devuelve el primer texto al Editor para añadir la fuente y después aprueba la versión corregida. En **Entrega** aparecen la decisión, el motivo de la devolución en el historial y la referencia de envío simulado a Guardados.
+
 ## Consultar la ficha de un agente
 
 Selecciona el puesto en el plano o en **Departamentos** y pulsa **Ver ficha**. **Entregas** muestra qué recibió y qué entregó el agente. **Encargos** lista los trabajos en los que participó. **Registro** detalla la ejecución y **Instrucciones** permite consultar cada versión. Pulsa **Volver al plano** para regresar al encargo que tenías abierto.
@@ -20,6 +22,8 @@ Selecciona el puesto en el plano o en **Departamentos** y pulsa **Ver ficha**. *
 2. Escribe el **Encargo habitual**, marca **Activar rutina** y pulsa **Guardar rutina**.
 3. Deja en marcha la web y el worker. El encargo aparece como **Rutina programada** en **Encargos recientes**. Abre **Ver encargo de la fecha** para seguir las aportaciones hasta **Para revisar**.
 4. Quita la marca de **Activar rutina** y guarda para parar las próximas ejecuciones. **Ejecutar ahora** prueba el mismo encargo habitual aunque la rutina esté en pausa.
+
+Puedes guardar **Revisión y envío automáticos (simulados)** en la rutina para que los encargos que cree sigan el mismo recorrido sin intervención.
 
 En localhost, el worker debe estar en marcha para que el encargo aparezca a la hora prevista. Si vuelve a arrancar más tarde el mismo día, puede recoger una ocurrencia pendiente de ese día.
 

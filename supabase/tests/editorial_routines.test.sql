@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(14);
+select plan(16);
 
 insert into public.workspaces (id, name, timezone)
 values ('50000000-0000-4000-8000-000000000001', 'Prueba de rutinas', 'UTC');
@@ -45,6 +45,11 @@ select is(
 
 select is((select count(*) from public.tasks where workspace_id = '50000000-0000-4000-8000-000000000001'
   and routine_id is not null and routine_day is null), 1::bigint, 'Solo hay un encargo manual');
+
+select lives_ok(
+  $$select public.save_office_routine('50000000-0000-4000-8000-000000000001', time '07:00',
+    'Prepara el resumen ficticio de la jornada.', false, true)$$,
+  'El operador puede activar la revisión y el envío automáticos en la rutina');
 
 do $$
 begin
@@ -89,6 +94,8 @@ reset role;
 
 select is((select count(*) from public.tasks where workspace_id = '50000000-0000-4000-8000-000000000001'
   and routine_day = (now() at time zone 'UTC')::date), 1::bigint, 'Solo hay una ocurrencia por fecha local');
+select is((select automatic_review from public.tasks where workspace_id = '50000000-0000-4000-8000-000000000001'
+  and routine_day = (now() at time zone 'UTC')::date), true, 'La ocurrencia programada hereda el flujo automático');
 select is((select count(*) from public.run_steps s join public.runs r on s.run_id = r.id
   join public.tasks t on t.id = r.task_id
   where t.workspace_id = '50000000-0000-4000-8000-000000000001' and t.routine_day is not null),
