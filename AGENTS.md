@@ -7,6 +7,6 @@
 
 ## Arquitectura y documentación
 
-- Empieza cada conversación o trabajo en Oficina leyendo [`todo.md`](todo.md). Antes de modificar el proyecto, lee también la [guía para IA](docs/GUIA-IA.md) y aplica [`oficina-arquitectura`](.agents/skills/oficina-arquitectura/SKILL.md) junto a las skills del área afectada.
-- En cada cambio revisa [`todo.md`](todo.md). Actualiza las tareas, decisiones, bloqueos y verificaciones afectados junto con el cambio. Registra también los cambios de despliegue o configuración externa cuando alteren el estado operativo. Mantén las credenciales fuera del repositorio.
+- Empieza cada conversación o trabajo en Oficina leyendo [`ToDo.md`](ToDo.md). Antes de modificar el proyecto, lee también la [guía para IA](docs/GUIA-IA.md) y aplica [`oficina-arquitectura`](.agents/skills/oficina-arquitectura/SKILL.md) junto a las skills del área afectada.
+- En cada cambio revisa [`ToDo.md`](ToDo.md). Actualiza las tareas, decisiones, bloqueos y verificaciones afectados junto con el cambio. Registra también los cambios de despliegue o configuración externa cuando alteren el estado operativo. Mantén las credenciales fuera del repositorio.
 - Actualiza en la misma rama la documentación de [Frontend y UI](docs/FRONTEND.md) o [Backend](docs/BACKEND.md) si cambian comportamiento, contratos u operación. Ejecuta `pnpm docs:sync` y `pnpm docs:check` antes de integrar.

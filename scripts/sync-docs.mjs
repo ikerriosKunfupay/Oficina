@@ -75,13 +75,13 @@ const versionable = execFileSync("git", ["ls-files", "--cached", "--others", "--
   encoding: "utf8",
 }).split("\0");
 const repositoryFiles = [...new Set(versionable)].filter((path) => {
-  if (!path || path === "todo.md") return false;
+  if (!path || path === "ToDo.md") return false;
   const entry = lstatSync(join(root, path), { throwIfNoEntry: false });
   return entry?.isFile() || entry?.isSymbolicLink();
 }).sort();
 const migrations = repositoryFiles.filter((path) => /^supabase\/migrations\/[^/]+\.sql$/.test(path));
 const latestMigration = migrations.at(-1);
-updateInventory("todo.md", [
+updateInventory("ToDo.md", [
   `- Huella del repositorio \`${fingerprint(repositoryFiles)}\`.`,
   `- Migraciones de Supabase versionadas **${migrations.length}**.`,
   ...(latestMigration ? [`- Última migración [${latestMigration.split("/").at(-1)}](${encodeURI(latestMigration)}).`] : []),

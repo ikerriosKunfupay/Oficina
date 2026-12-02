@@ -1,4 +1,4 @@
-# Continuidad de Oficina
+# ToDo
 
 Oficina convierte encargos y rutinas en entregas revisables. El objetivo del piloto es completar el recorrido desde una rutina hasta una publicación aprobada y confirmada en un canal privado de Telegram. El [plan de producto](PLAN.md) conserva la evidencia del vídeo, el alcance y las alternativas de diseño.
 
@@ -30,10 +30,11 @@ Oficina convierte encargos y rutinas en entregas revisables. El objetivo del pil
 
 ### 2. Cerrar el alcance y preparar el entorno del piloto
 
-- [ ] Acordar el primer formato editorial y sus criterios de aceptación. La propuesta es un informe breve de fútbol con una jornada ficticia. El lote con tablas e imágenes es la alternativa si la validación exige ese formato desde el primer día.
+- [ ] Acordar el alcance del piloto y sus criterios de aceptación en [PLAN.md](PLAN.md#alcance-y-entregas). La propuesta es un informe breve de fútbol con una jornada ficticia. El lote con tablas e imágenes es la alternativa si hace falta ese formato desde el primer día.
+- [ ] Reunir ejemplos anonimizados de entregas y una jornada tipo. Acordar quién revisa, el canal privado de pruebas y sus horarios de publicación.
 - [ ] Decidir cómo mantener una base de pruebas accesible de forma estable. La cuota gratuita de Supabase impidió crear el segundo proyecto en el último intento. La preview actual utiliza el túnel temporal como solución de pruebas.
 - [ ] Elegir y validar un alojamiento continuo para el worker. Probar primero el simulador, el reinicio y la recuperación de encargos. Verificar que la cola avanza con el Mac apagado antes de habilitar una rutina real.
-- [ ] Ampliar CI a tipado, build, unitarias, migraciones, permisos SQL y Playwright. Probar restauración y documentar cómo se recupera una versión del esquema antes de promover nuevas migraciones a `main`.
+- [ ] Ampliar CI a tipado, build, unitarias, migraciones, permisos SQL y Playwright. Verificar el aislamiento entre espacios y ejecutar las integraciones con proveedores simulados.
 
 ### 3. Completar el recorrido hasta Telegram
 
@@ -42,10 +43,18 @@ Oficina convierte encargos y rutinas en entregas revisables. El objetivo del pil
 - [ ] Integrar un bot en un canal privado de pruebas. Un encargo manual y otro de rutina deben generar una entrega aprobable desde el móvil. El worker debe enviar la versión autorizada a la hora indicada y guardar el `message_id` o un motivo de fallo visible.
 - [ ] Verificar dobles aprobaciones, workers simultáneos, reinicios y envío con resultado incierto. El operador necesita poder conciliar el resultado antes de reenviar.
 
-### 4. Ampliar la jornada editorial y la supervisión
+### 4. Preparar la operación en producción
+
+- [ ] Probar la instalación desde cero y la actualización desde el esquema desplegado. Ensayar copias y restauración en un entorno separado. Incluir los adjuntos cuando se introduzca Storage.
+- [ ] Completar una jornada de prueba con web, worker y Supabase. Verificar la revisión desde un móvil real, reintentos, reconexión y los permisos del operador y del lector. Registrar alertas de cola parada y de envíos pendientes de confirmación.
+- [ ] Acordar el presupuesto de alojamiento, fuentes e IA. Con el simulador como referencia, medir consumo y coste y fijar límites cuando el piloto use un modelo.
+- [ ] Promover a `main` las migraciones y la versión probadas. Separar credenciales y destinos por entorno. Arrancar con los envíos reales pausados, activar los canales de uno en uno y comprobar que el operador puede pausar, conciliar y reanudar. [Criterios de puesta en producción](PLAN.md#pruebas-y-puesta-en-producción)
+
+### 5. Ampliar la jornada editorial y la supervisión
 
 - [ ] Añadir lotes, adjuntos, tablas, imágenes, enlaces y plantillas por canal. Verificar cobertura y condiciones de uso de las fuentes antes de publicar cifras externas.
 - [ ] Mostrar el trabajo del espacio en el plano y el panel móvil. El estado actual del plano sigue el encargo seleccionado. Añadir bandeja de aprobaciones, errores de despacho, antigüedad de sincronización y consumo cuando existan datos fiables.
+- [ ] Incorporar la configuración de departamentos, agentes, miembros, rutinas y destinos desde la interfaz según los flujos que se confirmen. Valorar la instalación como PWA y la actualización en tiempo real cuando la supervisión móvil lo requiera.
 - [ ] Confirmar el alcance de chat, voz, Redes, Soporte y Facturación antes de incorporarlos. Las integraciones con Kunfupay y KunfuApps se evalúan cuando exista un flujo concreto con entradas, permisos y resultados definidos.
 
 ## Cómo retomar y actualizar este archivo
@@ -60,7 +69,7 @@ Oficina convierte encargos y rutinas en entregas revisables. El objetivo del pil
 
 Este bloque se genera con `pnpm docs:sync`.
 
-- Huella del repositorio `b040128fdc2b`.
+- Huella del repositorio `de0582d35aaf`.
 - Migraciones de Supabase versionadas **6**.
 - Última migración [20261201122657_editorial_routines.sql](supabase/migrations/20261201122657_editorial_routines.sql).
 
