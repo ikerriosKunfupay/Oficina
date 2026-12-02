@@ -1,5 +1,7 @@
+import { isUtf8 } from "node:buffer";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { lstatSync, readdirSync, readFileSync, readlinkSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -27,40 +29,60 @@ function sourceFiles(relativePath) {
     });
 }
 
-for (const [name, sources] of Object.entries(scopes)) {
-  const target = join(root, "docs", name);
+function fingerprint(files) {
+  const hash = createHash("sha256");
+  for (const path of files) {
+    const absolutePath = join(root, path);
+    if (lstatSync(absolutePath).isSymbolicLink()) {
+      hash.update(JSON.stringify([path, { link: readlinkSync(absolutePath) }]));
+      continue;
+    }
+    const bytes = readFileSync(absolutePath);
+    const body = isUtf8(bytes) ? bytes.toString("utf8").replace(/\r\n/g, "\n") : { base64: bytes.toString("base64") };
+    hash.update(JSON.stringify([path, body]));
+  }
+  return hash.digest("hex").slice(0, 12);
+}
+
+function updateInventory(path, lines) {
+  const target = join(root, path);
   const existing = readFileSync(target, "utf8");
   const begin = existing.indexOf(start);
   const finish = existing.indexOf(end);
-  if (begin < 0 || finish <= begin) throw new Error(`Revisa los marcadores de docs/${name}`);
+  if (begin < 0 || finish <= begin) throw new Error(`Revisa los marcadores de ${path}`);
 
-  const files = sources.flatMap(sourceFiles).sort();
-  const hash = createHash("sha256");
-  for (const path of files) {
-    const body = readFileSync(join(root, path), "utf8").replace(/\r\n/g, "\n");
-    hash.update(JSON.stringify([path, body]));
-  }
-  const fingerprint = hash.digest("hex").slice(0, 12);
-  const links = files.map((path) => "- [`" + path + "`](../" + encodeURI(path) + ")");
-  const inventory = [
-    start,
-    "",
-    "Este bloque se genera con `pnpm docs:sync`.",
-    "",
-    `Huella del código \`${fingerprint}\``,
-    "",
-    ...links,
-    "",
-    "",
-  ].join("\n");
+  const inventory = [start, "", "Este bloque se genera con `pnpm docs:sync`.", "", ...lines, "", ""].join("\n");
   const updated = existing.slice(0, begin) + inventory + existing.slice(finish);
-  if (updated === existing) continue;
+  if (updated === existing) return;
 
   if (check) {
-    console.error(`docs/${name} necesita actualizarse. Ejecuta pnpm docs:sync.`);
+    console.error(`${path} necesita actualizarse. Ejecuta pnpm docs:sync.`);
     process.exitCode = 1;
   } else {
     writeFileSync(target, updated);
-    console.log(`Actualizado docs/${name}`);
+    console.log(`Actualizado ${path}`);
   }
 }
+
+for (const [name, sources] of Object.entries(scopes)) {
+  const files = sources.flatMap(sourceFiles).sort();
+  const links = files.map((path) => "- [`" + path + "`](../" + encodeURI(path) + ")");
+  updateInventory("docs/" + name, [`Huella del código \`${fingerprint(files)}\``, "", ...links]);
+}
+
+const versionable = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "-z"], {
+  cwd: root,
+  encoding: "utf8",
+}).split("\0");
+const repositoryFiles = [...new Set(versionable)].filter((path) => {
+  if (!path || path === "todo.md") return false;
+  const entry = lstatSync(join(root, path), { throwIfNoEntry: false });
+  return entry?.isFile() || entry?.isSymbolicLink();
+}).sort();
+const migrations = repositoryFiles.filter((path) => /^supabase\/migrations\/[^/]+\.sql$/.test(path));
+const latestMigration = migrations.at(-1);
+updateInventory("todo.md", [
+  `- Huella del repositorio \`${fingerprint(repositoryFiles)}\`.`,
+  `- Migraciones de Supabase versionadas **${migrations.length}**.`,
+  ...(latestMigration ? [`- Última migración [${latestMigration.split("/").at(-1)}](${encodeURI(latestMigration)}).`] : []),
+]);

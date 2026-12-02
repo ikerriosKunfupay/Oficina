@@ -2,7 +2,7 @@
 
 Oficina convierte una conversación con un agente o una rutina programada en una entrega revisable. Desde el móvil o el escritorio, el operador puede ver cómo avanza el trabajo, editar la entrega, aprobar un envío y comprobar qué llegó a Telegram. PostgreSQL en Supabase guarda los estados y el historial de todo el recorrido.
 
-Este plan describe el producto y la arquitectura objetivo. Para ver qué está implementado hoy y dónde está el código, consulta la [arquitectura actual](docs/ARQUITECTURA.md).
+Este plan describe el producto y la arquitectura objetivo. Las próximas tareas y el estado de los entornos están en [todo.md](todo.md). La [arquitectura actual](docs/ARQUITECTURA.md) describe la implementación y dónde está el código.
 
 ## Qué muestra la referencia
 
@@ -60,7 +60,7 @@ flowchart LR
 - **Web y API** en Next.js App Router, React, TypeScript, Tailwind CSS y validación de entradas con Zod. Los componentes de servidor cargan sesiones y datos iniciales. Los controles interactivos del mapa, el chat y el calendario cargan en cliente. Las mutaciones pasan por operaciones de servidor con contexto de usuario. [Next.js](https://nextjs.org/docs/app/getting-started/project-structure) · [Supabase Auth SSR](https://supabase.com/docs/guides/auth/server-side/nextjs)
 - **Supabase** para Auth, Postgres, Storage privado, Queues y Cron. PostgreSQL es la fuente de verdad. Cron materializa trabajo vencido y el worker lo consume. Realtime avisa de cambios en canales privados por organización y el cliente vuelve a consultar al reconectar. El MVP puede empezar con refresco periódico del mismo modelo de lectura. [Queues](https://supabase.com/docs/guides/queues) · [Cron](https://supabase.com/docs/guides/cron) · [Realtime](https://supabase.com/docs/guides/realtime/broadcast)
 - **Worker Node.js** en un proceso continuo. Lee identificadores de la cola, ejecuta llamadas a IA, transforma adjuntos y publica. La app web puede reiniciarse mientras el worker sigue procesando encargos. El worker entrega el resultado a Postgres antes de confirmar el trabajo en la cola. [Render Background Workers](https://render.com/docs/background-workers)
-- **Despliegue inicial propuesto** en Render con un servicio web y un worker del mismo repositorio. Para un equipo en España, la primera opción es Frankfurt para ambos y una región europea próxima para Supabase. Elegir la región de producción antes de crear recursos y confirmar la ubicación y las políticas de los proveedores de IA. [Next.js en Render](https://render.com/docs/deploy-nextjs-app) · [Regiones de Render](https://render.com/docs/regions) · [Regiones de Supabase](https://supabase.com/docs/guides/platform/regions)
+- **Despliegue web** en Vercel con Production desde `main` y Preview desde `dev`. El Supabase de producción está en Frankfurt. Render sigue como opción para alojar el worker continuo. Elegir el alojamiento del worker y confirmar la ubicación y las políticas de los proveedores de IA antes del piloto. [Estado de los entornos](todo.md#entornos) · [Regiones de Render](https://render.com/docs/regions) · [Regiones de Supabase](https://supabase.com/docs/guides/platform/regions)
 
 ### Estructura prevista del repositorio
 
