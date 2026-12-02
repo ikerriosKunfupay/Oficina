@@ -23,9 +23,9 @@ Oficina convierte un único encargo o una rutina en una entrega revisable. El ob
 
 ## Siguiente hito
 
-Completar el envío desde una entrega aprobada. Primero, el operador ordena el envío simulado en localhost y el worker registra qué versión procesó, el destino y el resultado. Después, con una cuenta de prueba autorizada, el texto aprobado debe aparecer una sola vez en Mensajes guardados y Oficina debe registrar su identificador de Telegram. [Alcance del primer envío](PLAN.md#primer-envío-de-prueba)
+Completar el primer flujo de aprobación entre agentes en localhost. El Editor redacta, el Revisor aprueba la versión o la devuelve con un motivo, y el Publicador envía lo aprobado al destino autorizado. Primero se prueba con el simulador. Después, con una cuenta de prueba autorizada, el texto debe aparecer una sola vez en Mensajes guardados y Oficina debe registrar quién lo aprobó, la versión y su identificador de Telegram. [Alcance del primer envío](PLAN.md#primer-envío-de-prueba)
 
-- [x] Verificado el 2 de diciembre de 2026 con Playwright en escritorio y móvil. Un encargo ficticio recorre Analista, Editor y Revisor con el simulador. Se solicita una corrección, se guarda una nueva versión y la aprobación se conserva al recargar. [Prueba del recorrido](tests/e2e/first-delivery.spec.ts)
+- [x] Verificado el 2 de diciembre de 2026 con Playwright en escritorio y móvil. Un encargo ficticio recorre Analista, Editor y Revisor con el simulador. Se solicita una corrección, se guarda una nueva versión y la aprobación manual actual se conserva al recargar. [Prueba del recorrido](tests/e2e/first-delivery.spec.ts)
 
 ## Próximas tareas en orden
 
@@ -38,7 +38,7 @@ Completar el envío desde una entrega aprobada. Primero, el operador ordena el e
 
 - [x] Documentar el diseño de los once puestos, las reuniones, los traspasos versionados y las fuentes de datos. Confirmar que Metrika trabaja con encuentros y que Guardados requiere autorización de usuario. [Agentes y fuentes](PLAN.md#agentes-de-la-oficina-ampliada)
 - [x] Comparar tarifas oficiales de texto e imagen y dejar escenarios de consumo. [Estudio de IA](docs/ESTUDIO-IA.md)
-- [ ] Acordar el piloto de fútbol con texto y tarjeta de plantilla opcional. Reunir ejemplos anonimizados y una jornada tipo. Fijar quién revisa, la cuenta de prueba de Guardados y el horario de la rutina.
+- [ ] Acordar el piloto de fútbol con texto y tarjeta de plantilla opcional. Reunir ejemplos anonimizados y una jornada tipo. Fijar la cuenta de prueba de Guardados y el horario de la rutina.
 - [ ] Acordar con el responsable de Metrika una interfaz autorizada de solo lectura y validar con una muestra la cobertura de la liga, los campos, el uso editorial permitido y la procedencia. Preparar el mismo contrato con datos ficticios.
 - [ ] Confirmar la ventana de actividad, la cadencia del canal y la proporción de publicaciones que necesitan imágenes generadas. Se ha estimado el escenario de una publicación cada 20–30 minutos y se propone preparar lotes aprobables. [Escenarios de coste](docs/ESTUDIO-IA.md)
 - [ ] Decidir cómo mantener una base de pruebas accesible de forma estable. La cuota gratuita de Supabase impidió crear el segundo proyecto en el último intento. La preview actual utiliza el túnel temporal como solución de pruebas.
@@ -48,7 +48,9 @@ Completar el envío desde una entrega aprobada. Primero, el operador ordena el e
 ### 3. Completar el recorrido hasta Mensajes guardados
 
 - [x] Registrar la preferencia del operador por usar la API de Telegram con una sesión autorizada para enviar a Mensajes guardados. [Entrega en Telegram](PLAN.md#entrega-en-telegram)
-- [ ] Completar el primer envío de texto aprobado desde un encargo manual del simulador. Registrar el destino, la versión y la confirmación. Probar el doble clic y el resultado de envío incierto con datos ficticios.
+- [x] Definir que un agente distinto del autor aprueba la versión para Guardados. El Revisor decide y el Publicador ejecuta el envío.
+- [ ] Probar con el simulador que el Revisor aprueba la versión del Editor o la devuelve con un motivo. La versión corregida pasa de nuevo por el Revisor.
+- [ ] Completar el primer envío de texto del Publicador. Registrar el agente que aprobó, el destino, la versión y la confirmación. Probar una aprobación repetida y un resultado de envío incierto con datos ficticios.
 - [ ] Ejecutar desde un prompt manual o programado la cadena Buscador → Redacción y Diseño → Revisor con datos ficticios, fuentes y traspasos visibles. Conservar comentario, autor y versiones cuando se devuelva una entrega. Cambiar a Metrika tras autorizar el conector.
 - [ ] Añadir destino, calendario y registro de intentos. Vincular aprobación con versión exacta, destino y hora local. Cubrir reprogramación, cancelación y cambios de hora.
 - [ ] Validar por API un mensaje de texto y uno con adjunto en Guardados, desde una cuenta de prueba. Comprobar que un envío programado y confirmado por Telegram sale con el Mac apagado. Para el piloto continuo, verificar que el worker remoto genera y entrega un encargo nuevo con el Mac apagado. Guardar identificadores, mostrar errores y comprobar revocación.
@@ -86,7 +88,7 @@ Completar el envío desde una entrega aprobada. Primero, el operador ordena el e
 
 Este bloque se genera con `pnpm docs:sync`.
 
-- Huella del repositorio `44f01c543b59`.
+- Huella del repositorio `97137b9a4223`.
 - Migraciones de Supabase versionadas **6**.
 - Última migración [20261201122657_editorial_routines.sql](supabase/migrations/20261201122657_editorial_routines.sql).
 
