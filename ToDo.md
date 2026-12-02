@@ -1,6 +1,6 @@
 # ToDo
 
-Oficina convierte un único encargo o una rutina en una entrega revisable. El objetivo del piloto es que un encargo de encuentros produzca texto y tarjeta, pase revisión y llegue a los Mensajes guardados de Telegram del operador. El [plan de producto](PLAN.md) recoge los agentes, sus traspasos y el destino. El [estudio de IA](docs/ESTUDIO-IA.md) recoge tarifas, escenarios y la prueba pendiente.
+Oficina convierte un único encargo o una rutina en una entrega revisable. El objetivo del piloto es que un encargo de encuentros produzca texto, añada una tarjeta cuando proceda, pase revisión y llegue a los Mensajes guardados de Telegram del operador. El [plan de producto](PLAN.md) recoge los agentes, sus traspasos y el destino. El [estudio de IA](docs/ESTUDIO-IA.md) recoge tarifas, escenarios y la prueba pendiente.
 
 ## Qué está hecho en `dev`
 
@@ -32,19 +32,20 @@ Oficina convierte un único encargo o una rutina en una entrega revisable. El ob
 
 - [x] Documentar el diseño de los once puestos, las reuniones, los traspasos versionados y las fuentes de datos. Confirmar que Metrika trabaja con encuentros y que Guardados requiere autorización de usuario. [Agentes y fuentes](PLAN.md#agentes-de-la-oficina-ampliada)
 - [x] Comparar tarifas oficiales de texto e imagen y dejar escenarios de consumo. [Estudio de IA](docs/ESTUDIO-IA.md)
-- [ ] Acordar el piloto de fútbol con texto y tarjeta de plantilla. Reunir ejemplos anonimizados y una jornada tipo. Fijar quién revisa, la cuenta de prueba de Guardados y el horario de la rutina.
+- [ ] Acordar el piloto de fútbol con texto y tarjeta de plantilla opcional. Reunir ejemplos anonimizados y una jornada tipo. Fijar quién revisa, la cuenta de prueba de Guardados y el horario de la rutina.
 - [ ] Acordar con el responsable de Metrika una interfaz autorizada de solo lectura y validar con una muestra la cobertura de la liga, los campos, el uso editorial permitido y la procedencia. Preparar el mismo contrato con datos ficticios.
-- [ ] Comparar plantilla, GPT-6 Luna y Claude Haiku 5.5 en los casos del estudio. Medir exactitud, estilo, tiempo y coste por encargo. Confirmar el tope de IA antes de usar datos reales.
-- [ ] Confirmar la ventana de actividad y la cadencia del canal. Se ha estimado el escenario de una publicación cada 20–30 minutos y se propone preparar lotes aprobables. [Escenario de coste](docs/ESTUDIO-IA.md#cadencia-del-canal)
+- [ ] Comparar plantilla, GPT-6 Luna, Ministral 3 3B y Nova Micro en los casos del estudio. Para ilustraciones, comparar FLUX.1 Schnell y Grok Imagine Image. Medir exactitud, estilo, tiempo y coste por pieza aprobable. Confirmar el tope de IA antes de usar datos reales.
+- [ ] Confirmar la ventana de actividad, la cadencia del canal y la proporción de publicaciones que necesitan imágenes generadas. Se ha estimado el escenario de una publicación cada 20–30 minutos y se propone preparar lotes aprobables. [Escenarios de coste](docs/ESTUDIO-IA.md)
 - [ ] Decidir cómo mantener una base de pruebas accesible de forma estable. La cuota gratuita de Supabase impidió crear el segundo proyecto en el último intento. La preview actual utiliza el túnel temporal como solución de pruebas.
 - [ ] Elegir y validar un alojamiento continuo para el worker. Probar primero el simulador, el reinicio y la recuperación de encargos. Verificar que la cola avanza con el Mac apagado antes de habilitar una rutina real.
 - [ ] Ampliar CI a tipado, build, unitarias, migraciones, permisos SQL y Playwright. Verificar el aislamiento entre espacios y ejecutar las integraciones con proveedores simulados.
 
 ### 3. Completar el recorrido hasta Mensajes guardados
 
+- [x] Registrar la preferencia del operador por usar la API de Telegram con una sesión autorizada para enviar a Mensajes guardados. [Entrega en Telegram](PLAN.md#entrega-en-telegram)
 - [ ] Ejecutar desde un prompt manual o programado la cadena Buscador → Redacción y Diseño → Revisor con datos ficticios, fuentes y traspasos visibles. Conservar comentario, autor y versiones cuando se devuelva una entrega. Cambiar a Metrika tras autorizar el conector.
 - [ ] Añadir destino, calendario y registro de intentos. Vincular aprobación con versión exacta, destino y hora local. Cubrir reprogramación, cancelación y cambios de hora.
-- [ ] Comparar el procedimiento del equipo en Telegram Web con una sesión de usuario por API. Probar en una cuenta de prueba que un envío aceptado en la cola de Telegram se publica con el Mac apagado. Para el piloto continuo, verificar también que el worker remoto genera y entrega un encargo nuevo con el Mac apagado. Guardar identificadores, mostrar errores y comprobar revocación.
+- [ ] Validar por API un mensaje de texto y uno con adjunto en Guardados, desde una cuenta de prueba. Comprobar que un envío programado y confirmado por Telegram sale con el Mac apagado. Para el piloto continuo, verificar que el worker remoto genera y entrega un encargo nuevo con el Mac apagado. Guardar identificadores, mostrar errores y comprobar revocación.
 - [ ] Verificar dobles aprobaciones, workers simultáneos, reinicios y envío con resultado incierto. El operador puede conciliar el resultado antes de reenviar.
 
 ### 4. Preparar la operación en producción
@@ -75,7 +76,7 @@ Oficina convierte un único encargo o una rutina en una entrega revisable. El ob
 
 Este bloque se genera con `pnpm docs:sync`.
 
-- Huella del repositorio `259769ebd828`.
+- Huella del repositorio `7a21bccc9924`.
 - Migraciones de Supabase versionadas **6**.
 - Última migración [20261201122657_editorial_routines.sql](supabase/migrations/20261201122657_editorial_routines.sql).
 
