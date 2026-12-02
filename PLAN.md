@@ -1,6 +1,6 @@
 # Oficina de agentes de IA
 
-Oficina convierte una conversación con un agente o una rutina programada en una entrega revisable. Desde el móvil o el escritorio, el operador puede ver cómo avanza el trabajo, editar la entrega, aprobar un envío y comprobar qué llegó a Telegram. PostgreSQL en Supabase guarda los estados y el historial de todo el recorrido.
+Oficina convierte un único encargo o una rutina programada en una entrega revisable. Desde el móvil o el escritorio, el operador puede ver cómo se mueve el trabajo entre puestos, revisar lo que deja cada agente, editar la entrega y comprobar qué llegó a sus Mensajes guardados de Telegram o a un canal autorizado. PostgreSQL en Supabase guarda los estados y el historial de todo el recorrido.
 
 Este plan describe el producto y la arquitectura objetivo. Las próximas tareas y el estado de los entornos están en [ToDo.md](ToDo.md). La [arquitectura actual](docs/ARQUITECTURA.md) describe la implementación y dónde está el código.
 
@@ -21,8 +21,8 @@ El vídeo permite reconstruir la experiencia y los flujos. El esquema, los prove
 | --- | --- |
 | 00:00–00:29 · Plano y estados | El plano muestra los tres puestos, sus estados y la actividad de la fecha elegida. Los encargos programados aparecen junto a los manuales y usan la misma cadena de agentes. |
 | 00:30–00:43 · Panel móvil y ficha | El panel abre el puesto y su ficha de entregas, encargos, registro e instrucciones. En las entregas se puede abrir la aportación recibida y la producida por el agente. El chat por agente queda para un paso posterior. |
-| 00:44–01:50 · Rutina, borradores y programación | La primera rutina diaria ya crea el borrador para revisión. El siguiente tramo del flujo editorial es devolver el comentario al Editor, programar la versión aprobada y llevarla a un canal privado de pruebas. |
-| 01:51–02:57 · Análisis y variantes | Empezar con datos deportivos ficticios y conservar la fuente de cada cifra. Añadir formatos por canal, tablas e imágenes cuando la revisión y el envío de texto funcionen. |
+| 00:44–01:50 · Rutina, borradores y programación | La primera rutina diaria ya crea el borrador para revisión. El siguiente tramo es devolver el comentario a Redacción, aprobar el borrador y entregarlo en Mensajes guardados. La publicación a un canal tiene su propio destino y aprobación. |
+| 01:51–02:57 · Análisis y variantes | Probar con datos ficticios. El primer piloto editorial incorpora una fuente autorizada, texto y una tarjeta de plantilla. |
 
 El primer recorrido automatizado se prueba localmente con una hora próxima. La [guía para personas](docs/GUIA-PERSONAS.md#probar-una-rutina) indica cómo reproducirlo.
 
@@ -32,11 +32,66 @@ La charla de Impulso IA sirve como referencia complementaria para la visibilidad
 
 | Entrega | Qué permite hacer |
 | --- | --- |
-| MVP interno | Entrar por invitación, consultar mapa básico y lista, abrir la ficha de un agente, pedir trabajo por chat, recibir un informe, revisarlo, aprobar una versión y recibirla en un canal privado de Telegram. Flujo inicial con Analista, Editor y Revisor. |
-| Piloto editorial | Ejecutar rutinas nocturnas, cargar ejemplos y fuentes, preparar lotes de borradores por canal, generar imágenes, editar enlaces, reprogramar, supervisar fallos y ver costes. Agentes iniciales ampliados con Diseño y Programación editorial. |
-| Paridad funcional | Configurar departamentos y agentes, revisar el historial por fecha, calcular indicadores, añadir conectores deportivos autorizados y habilitar flujos para redes, soporte y conciliación de facturación. Los agentes y canales se amplían según su uso real. |
+| MVP interno | Entrar por invitación, consultar el mapa y las fichas y crear un encargo manual o de rutina. Seguir la cadena Analista, Editor y Revisor con datos ficticios y aprobar una versión en Oficina. |
+| Piloto editorial | Pedir encuentros de fútbol en un encargo manual o programado. Resolverlos con la fuente autorizada, generar texto y tarjeta, verificar sus datos y entregar la versión aprobada en Mensajes guardados. Ver el historial y el coste por paso. |
+| Oficina completa | Coordinar los puestos, sus mensajes y reuniones. Añadir inspiración de fuentes permitidas, informes de ventas y enlaces de Kunfupay, publicación a canales autorizados, alertas, formatos de entrega y un mapa que refleje movimientos e intercambios reales. |
 
-La propuesta móvil es una **web instalable como PWA** que comparte sesiones, componentes y API con escritorio. El primer chat funciona por texto. El gesto de hablar con un agente está confirmado y la modalidad de voz no se puede verificar en el vídeo. Si se requiere voz, se añade dictado con revisión y luego se valora la conversación de audio en directo. La sala de reuniones empieza como una zona del plano y puede convertirse en una vista de encargos compartidos cuando exista ese flujo.
+La propuesta móvil es una **web instalable como PWA** que comparte sesiones, componentes y API con escritorio. El primer chat funciona por texto. Si se requiere voz, se añade dictado con revisión y luego se valora la conversación de audio en directo. La sala de reuniones agrupa el resumen de cada reunión y los encargos que salen de ella.
+
+## Agentes de la oficina ampliada
+
+| Agente | Qué recibe y qué entrega |
+| --- | --- |
+| Coordinador de Oficina | Recibe el prompt o la rutina y crea el encargo con deporte, fecha, formato y ámbito. Reparte pasos, reúne los resultados y convoca reuniones para revisar estado, bloqueos y próximos responsables. |
+| Buscador de encuentros | Consulta una fuente autorizada por competición y ventana. Entrega encuentros con identificador, equipos, competición, hora, zona, estado y evidencia. |
+| Inspiración | Revisa periódicamente nuevas referencias permitidas y propone un breve de temas, formatos y enfoques para Redacción y Diseño. |
+| Ayudante de Inspiración | Recibe referencias permitidas, elimina duplicados y las clasifica con origen y permiso de uso. Pasa un lote depurado a Inspiración. |
+| Redacción | Recibe encuentros verificados, guía de voz, ideas y productos aprobados cuando correspondan. Entrega el texto del canal con referencias y una llamada a la acción si se pidió. |
+| Diseño | Recibe los mismos hechos y las especificaciones del canal. Entrega una tarjeta de plantilla o una pieza creativa con sus archivos y referencias. |
+| Revisor | Contrasta datos, vigencia, texto, imagen y enlaces. Registra el resultado por comprobación. Devuelve una corrección al puesto responsable o deja el material para aprobación del operador. |
+| Publicador | Recibe versión, destino y hora autorizados. Entrega en Mensajes guardados o publica al canal según la orden aprobada. Registra identificadores y avances para el operador. |
+| Supervisor de errores | Vigila bloqueos, cola, presupuesto, fuentes y despachos. Notifica con enlace al encargo y conserva la causa, la acción disponible y el resultado del reintento o conciliación. |
+| Enlaces Kunfupay | Recibe identificador de un producto autorizado y el contexto de la entrega. Emite el enlace con la integración de Kunfupay, registra el resultado y reutiliza la misma operación al reintentar. |
+| Analista de ventas | Calcula qué productos venden más a partir de ventas agregadas. Entrega periodo, moneda, unidades e importe neto, y sugiere productos o enfoques similares al coordinador. |
+
+En `dev` existen **Analista, Editor y Revisor**. La tabla describe los puestos previstos. Buscador asume la obtención de evidencia deportiva y Redacción amplía el rol de Editor.
+
+### Fuentes y acceso
+
+- **Informe actual.** El ejemplo local de jornada usa el encargo y las plantillas del simulador. Se encadenan objetivo, análisis, propuesta de borrador y puntos pendientes de verificación.
+- **Encuentros reales.** La revisión del código de Metrika confirma que tiene una capa interna de consulta de encuentros que incluye identificador, competición, equipos, inicio, estado y resultado cuando está disponible. Queda acordar con su responsable una interfaz de solo lectura para Oficina y el uso autorizado por su proveedor de datos. Validar ligas, cobertura, zona horaria, vigencia y límites con una muestra. Para ensayar el flujo se usa un conjunto ficticio con los mismos campos.
+- **Inspiración.** Las referencias iniciales proceden de briefs propios, ejemplos que el operador produce para Oficina y fuentes externas licenciadas para ese tratamiento. Telegram restringe la recopilación y el uso de sus datos para IA. Un canal visible o accesible por API no acredita ese permiso. Cualquier excepción requiere comprobar las condiciones aplicables y el consentimiento exigido en el contexto concreto antes de activar la revisión. [Condiciones de licencia de contenidos de Telegram](https://telegram.org/tos/content-licensing)
+- **Kunfupay.** El conector disponible permite consultar productos y crear un enlace de pago por identificador con una clave de idempotencia. Crear el enlace prepara la URL y el comprador realiza el pago al usarla. Para el análisis de ventas queda confirmar una consulta agregada de solo lectura o una exportación autorizada que permita agrupar por producto y moneda, con periodos y reembolsos definidos. La aprobación controla qué producto y enlace entran en la entrega.
+
+### Encargos, traspasos y reuniones
+
+Un prompt manual o programado inicia la misma versión del flujo en el worker. Por ejemplo, «Prepara los partidos de Primera División de mañana en hora de Madrid, con texto y tarjeta para el canal, y déjame el borrador en Guardados». La rutina guarda plantilla, zona, competición y destino. La fecha se resuelve respecto a su ocurrencia. El coordinador pide una aclaración si la liga, la fecha o el destino quedan ambiguos.
+
+```mermaid
+flowchart LR
+    P["Prompt manual o rutina"] --> C["Coordinador"]
+    C --> B["Buscador"]
+    B --> E["Evidencia de encuentros"]
+    E --> R["Redacción"]
+    E --> D["Diseño"]
+    I["Inspiración y ayudante"] -.-> R
+    I -.-> D
+    K["Ventas y enlaces Kunfupay"] -.-> R
+    R --> V["Revisor"]
+    D --> V
+    V --> A["Aprobación del operador"]
+    A --> G["Publicador · Mensajes guardados"]
+```
+
+El worker ejecuta cada paso al quedar listas sus dependencias. Registra encargo, paso emisor y receptor, referencia y versión de la entrega, evidencias, estado y hora. Redacción y Diseño pueden trabajar en paralelo con la misma evidencia. El revisor reúne sus salidas y dirige una devolución al puesto correspondiente. Los pasos se pueden reanudar a partir de resultados persistidos. Los datos externos se tratan como entradas del encargo y pasan por validación antes de cualquier envío.
+
+El mapa y la bandeja leen estos eventos. Una asignación muestra actividad en el puesto, un traspaso anima el movimiento o intercambio entre puestos y un clic abre la aportación exacta. Cada agente puede dejar al operador un mensaje con referencia al encargo. El coordinador usa el estado y los bloqueos del worker para crear un resumen de reunión periódico o ante una incidencia. Guarda asistentes, acuerdos, responsables y acciones vinculadas.
+
+### Entrega en Telegram
+
+**Mensajes guardados es el destino privado solicitado.** Cada encargo deja allí un paquete con la versión revisada del texto, la imagen si existe y una referencia a la revisión y a sus fuentes en Oficina. La bandeja de Oficina conserva notas, traspasos y alertas. El envío automático a Guardados requiere una sesión de usuario autorizada mediante la API de Telegram (MTProto) y el destino propio `inputPeerSelf`. Probar primero con una cuenta de prueba. Configurar el adaptador para enviar solo al propio Guardados, guardar la sesión como secreto revocable y mantenerla fuera de la web y de los modelos. [Mensajes guardados](https://core.telegram.org/api/saved-messages) · [Autorización de usuario](https://core.telegram.org/api/auth) · [Registro de la aplicación](https://core.telegram.org/api/obtaining_api_id)
+
+**Publicar en un canal** lleva una aprobación distinta que fija la versión, el canal y el momento. Para ese destino se puede usar un bot con permiso de publicar. Un chat privado con el bot también es una opción de pruebas si el operador la elige. Registrar el identificador de cada mensaje enviado. Cuando se corta la conexión y el resultado es incierto, conciliar la entrega antes de volver a enviar. [Telegram Bot API](https://core.telegram.org/bots/api)
 
 ## Arquitectura
 
@@ -52,7 +107,7 @@ flowchart LR
     B --> P
     B --> S
     B --> I["Proveedor de IA y fuentes autorizadas"]
-    B --> T["Telegram Bot API"]
+    B --> T["Telegram · Guardados y publicación autorizada"]
     P --> R["Supabase Realtime · eventos privados"]
     R --> W
 ```
@@ -102,7 +157,7 @@ El panel cuenta agentes activos por ejecuciones con bloqueo vigente, entregas po
 | `workflow_versions`, `schedules`, `runs`, `run_steps` | Pasos, dependencias, recurrencia, fecha lógica, intentos, token de posesión, vencimiento del bloqueo y tiempos. Una rutina genera una ejecución por ocurrencia. |
 | `sources`, `source_snapshots`, `run_sources` | Proveedor, identificador y hora de consulta, vigencia y vínculo entre informe y evidencia. Guardar solo la información cuya conservación esté autorizada. |
 | `artifacts`, `artifact_versions`, `artifact_files` | Identidad de la entrega, versiones inmutables de texto y datos estructurados y referencias a las imágenes o archivos privados de cada versión. |
-| `channel_destinations`, `approvals`, `publications`, `publication_attempts` | Destino permitido, versión aprobada, revisor, instante previsto, fecha límite de vigencia, resultado por intento y par `chat_id` / `message_id` cuando Telegram confirme. |
+| `channel_destinations`, `approvals`, `publications`, `publication_attempts` | Tipo de destino (Guardados o canal), referencia a la cuenta o canal permitido, versión aprobada, revisor, instante previsto, vigencia e identificadores de mensajes confirmados por Telegram. |
 | `usage_events`, `audit_events` | Tokens, proveedor, modelo, moneda y coste estimado. El historial de acciones guarda actor, objeto, transición, hora y correlación con la ejecución. |
 
 - Cada fila del negocio lleva `workspace_id`. Usar claves foráneas que impidan asociaciones entre organizaciones, RLS en esquemas expuestos, índices para las consultas de pertenencia y permisos específicos por acción. Conceder al worker acceso a las operaciones internas que necesita. Las claves privilegiadas quedan en servidor. [RLS de Supabase](https://supabase.com/docs/guides/database/postgres/row-level-security)
@@ -116,8 +171,8 @@ El panel cuenta agentes activos por ejecuciones con bloqueo vigente, entregas po
 2. **Analizar.** El agente consulta fichas y archivos permitidos. Los conectores devuelven fuentes con hora de captura, cobertura y vigencia. El servidor calcula cuotas agregadas, importes y métricas deterministas con funciones probadas cuando correspondan. Una cifra debe tener fuente o identificarse como estimación. Si falta información esencial, el informe indica qué falta y queda pendiente de revisión.
 3. **Producir.** El Analista crea un informe estructurado. El Editor lo transforma en borrador por canal. Diseño puede producir una tarjeta a partir de una plantilla con cifras verificables. Programación editorial propone horas y destinos. Validar la salida JSON, sanear el texto y guardar cada entrega, referencias e imágenes con la versión que las generó. Una validación fallida queda registrada y puede dar lugar a una corrección acotada.
 4. **Revisar.** El revisor ve el material preparado tal como se enviará. Editar el texto, los adjuntos o los enlaces crea otra versión. Aprobar fija esa versión y el destino. Un cambio de destino también exige otra aprobación. Guardar la aprobación, el estado y la publicación asociada de forma atómica si se programan juntos.
-5. **Despachar.** Cron encola publicaciones vencidas. El worker reclama la fila con una condición sobre estado y versión, comprueba la aprobación, el canal permitido, la vigencia y la pausa, y registra el intento antes del envío. Telegram devuelve el mensaje enviado en caso de éxito. Oficina registra el identificador de Telegram y actualiza la actividad del panel. Para un inicio simple, cada publicación equivale a una llamada de envío. [Telegram Bot API](https://core.telegram.org/bots/api#sendmessage)
-6. **Resolver fallos.** Las tareas internas se pueden reintentar con espera progresiva y límite. Un intento anterior que perdió su bloqueo ya no puede guardar el resultado como actual. En Telegram, un rechazo explícito reintentable respeta `retry_after` cuando exista. Si se perdió la respuesta tras enviar o el worker cayó en ese punto, la publicación queda **por confirmar**. Un operador verifica el canal y registra el mensaje existente o autoriza un nuevo intento tras conciliar. Telegram y Postgres son sistemas separados y ese caso necesita su propio estado. [Límites de Telegram](https://core.telegram.org/bots/faq#how-can-i-message-all-of-my-bots-subscribers-at-once)
+5. **Despachar.** Cron encola envíos vencidos. El worker reclama cada envío con su estado y versión, comprueba aprobación, destino permitido, vigencia y pausa, y registra el intento antes de llamar a Telegram. La confirmación vincula cada parte del paquete a sus identificadores de mensaje y actualiza la actividad del panel. Siempre que el formato lo permita, enviar texto e imagen en una sola operación. [Mensajes guardados](https://core.telegram.org/api/saved-messages) · [Telegram Bot API](https://core.telegram.org/bots/api)
+6. **Resolver fallos.** Las tareas internas se pueden reintentar con espera progresiva y límite. Un intento que perdió su bloqueo deja de poder confirmar la tarea. Ante un rechazo reintentable de Telegram, respetar el tiempo de espera que indique el adaptador. Si la respuesta se perdió tras enviar o el worker cayó en ese punto, la entrega queda **por confirmar**. Conciliar las partes existentes en el destino y registrar los mensajes recibidos antes de autorizar un nuevo intento. Telegram y Postgres son sistemas separados y ese caso necesita su propio estado.
 
 | Entidad | Estados principales |
 | --- | --- |
@@ -127,7 +182,7 @@ El panel cuenta agentes activos por ejecuciones con bloqueo vigente, entregas po
 
 **Concurrencia y horario.** La cola puede volver a entregar trabajo si un consumidor cae. El token de posesión protege la transición en base de datos. Para envíos, una publicación que quedó en «enviando» tras caducar su bloqueo pasa a «por confirmar». La UI ofrece cancelar o reprogramar hasta que el worker la reclama. Definir qué hacer en horas duplicadas o inexistentes por el cambio de hora, y qué horario sigue siendo útil después de una caída.
 
-**IA y memoria.** Empezar con un adaptador de texto con salidas estructuradas y un proveedor, con un simulador para pruebas. OpenAI Responses es la primera opción propuesta, con Anthropic Messages como segundo adaptador si un rol lo necesita. Dar a cada agente herramientas tipadas y acotadas. Recuperar plantillas, documentos y correcciones aprobadas mediante búsqueda con filtros. Probar una nueva versión de instrucciones con ejemplos antes de activarla y conservar la anterior para volver a ella. En el piloto, una rutina nocturna encadena pasos versionados y publica sus resultados en la bandeja de revisión. Los resultados del modelo se validan antes de cualquier acción. [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) · [Claude Messages](https://platform.claude.com/docs/en/api/messages)
+**IA y memoria.** Comparar la plantilla, GPT-6 Luna y Claude Haiku 5.5 antes de elegir el modelo del piloto. Usar código para consultas, reglas, coordinación y envíos. Dar a cada agente herramientas tipadas, con permisos y presupuesto por paso. Recuperar plantillas y correcciones aprobadas con filtros. Probar cada versión de instrucciones antes de activarla y conservar la anterior para poder volver a ella. [Estudio de modelos y consumo](docs/ESTUDIO-IA.md)
 
 **Datos deportivos y medios.** El MVP usa archivos de ejemplo o CSV autorizados. Para el piloto, conectar una API con licencia para el uso y la difusión previstos, y resolver la correspondencia de equipos, liga, hora, evento y cobertura. Revisar expresamente los términos si se va a divulgar material procedente de una fuente de pago. Empezar con tarjetas PNG de plantilla para cifras y tablas, y añadir generación de imágenes para piezas creativas según necesidad. Las propuestas deportivas son contenido editorial para revisión. Cualquier activación en canales públicos depende de los destinos, el mercado y los derechos confirmados. [Condiciones de FootyStats API](https://footystats.org/api/documentations/terms-of-use-and-legal) · [Generación de imágenes](https://developers.openai.com/api/docs/guides/image-generation)
 
@@ -146,10 +201,10 @@ El panel cuenta agentes activos por ejecuciones con bloqueo vigente, entregas po
 
 | Fase | Trabajo | Criterio de aceptación |
 | --- | --- | --- |
-| 0. Preparar | Recoger tres ejemplos de entregas y una jornada tipo. Elegir responsables, primer agente, canal privado piloto y datos autorizados. Inicializar el workspace pnpm, Next.js y Supabase local con datos ficticios. | Un colaborador puede levantar todo desde un clon con la guía y crear un encargo de ejemplo. |
+| 0. Preparar | Recoger ejemplos de entregas y una jornada tipo. Confirmar acceso a Metrika y sus derechos de uso, la cuenta de prueba para Guardados y el presupuesto. Comparar plantillas y modelos con datos ficticios. | Un colaborador puede levantar el entorno desde un clon. Fuente, formato, destino y modelo del piloto tienen criterios de aceptación. |
 | 1. Base de trabajo | Migrar organizaciones, miembros, agentes y encargos. Configurar Auth por invitación, RLS, layout adaptable, mapa básico, directorio y ficha por agente. | Un usuario entra y navega en móvil y escritorio. Las pruebas SQL impiden ver filas de otra organización. |
 | 2. Primera entrega | Conectar el plano a la cola y al registro por agente. Encadenar Analista, Editor y Revisor con el simulador inicial y un adaptador de IA configurable. | El plano identifica quién está trabajando. Se puede consultar la aportación de cada agente y el borrador final pasa a revisión humana. |
-| 3. Revisión y Telegram | Añadir editor, aprobaciones, calendario, el bot de pruebas y conciliación. Verificar zonas horarias, cancelación, límites y carreras. | Una versión aprobada llega al canal privado y aparece con su `message_id`. La doble aprobación o el fallo de red siguen el estado previsto. |
+| 3. Revisión y Telegram | Completar el recorrido de encuentros a texto y tarjeta, revisión y Guardados. Probar la sesión de usuario y la conciliación. Incorporar el bot para canales cuando se habilite la publicación. | Un encargo manual y otro de rutina dejan el paquete aprobado en Guardados con sus identificadores de mensaje. Las pruebas cubren cambios de hora, dobles aprobaciones y fallos de red. |
 | 4. Rutina y operación | Programar la rutina nocturna, pasar informes a edición y diseño, incorporar tarjetas, costes, fuentes, filtros por fecha y notificaciones internas. | El operador abre por la mañana el lote esperado, puede corregirlo y ve el estado de cada publicación. |
 | 5. Experiencia completa | Completar el mapa original, PWA instalable, Realtime privado y métricas operativas. Añadir conectores y módulos restantes por uso. | Mapa, lista y móvil reflejan el mismo estado tras reconexión. Aprobaciones y calendario funcionan con teclado y en un móvil real. |
 | 6. Producción | Promover migraciones, desplegar web y worker, ensayar restauración, observar una jornada en staging, habilitar destinos por separado y formar al operador. | Checklist de operación superado y primera jornada trazada de la rutina a los mensajes. Se puede pausar, conciliar y reanudar. |
@@ -166,14 +221,14 @@ Para extender la oficina, cada departamento usa los mismos contratos de encargo,
 | Operación | Un administrador, uno o varios revisores, zona horaria y ventanas de publicación. Tres ejemplos anonimizados, lista de destinos, formatos de entrega y volumen aproximado por día. |
 | Supabase | Instancia local, proyecto de staging y proyecto de producción separados. Configurar Auth, correo de invitación, buckets, secretos, permisos, copias y alertas. |
 | IA y fuentes | Una cuenta API habilitada, presupuesto, política de tratamiento de archivos y muestras de calidad. La fuente deportiva de producción necesita cobertura y uso autorizado. |
-| Telegram | Bot dedicado de pruebas, canal privado y derechos de publicación. Bot y destinos separados para producción. Comprobar `getMe`, acceso al canal y un envío de prueba. |
+| Telegram | Aplicación y sesión de una cuenta de prueba para Mensajes guardados. Bot y permisos de canal para la publicación autorizada. Separar credenciales y destinos por entorno y comprobar recepción y revocación. |
 | Publicación web | Cuenta de hosting, dominio HTTPS, gestor de secretos, CI con acceso al entorno correspondiente y notificaciones operativas. |
 
 En fase 0, inicializar el workspace y la app, preparar el arranque en localhost con Supabase nativo y versionar las migraciones y los datos ficticios. Mantener `pnpm dev` y `pnpm test:e2e` como comandos reproducibles. En CI, recrear la base local, ejecutar las pruebas de PostgreSQL, regenerar y comparar tipos, verificar web y worker y correr Playwright con proveedores simulados. [Desarrollo local en Supabase](https://supabase.com/docs/guides/local-development/database-migrations) · [Playwright](https://playwright.dev/docs/intro)
 
-**Presupuesto.** Supabase Pro parte de **25 USD al mes** según la tarifa consultada el 1 de diciembre de 2026. Añadir el servicio web, el worker, staging, dominio, correo y las licencias de datos que correspondan. Para IA, estimar por separado tokens de entrada, salida, imágenes y reintentos. Como ejemplo de volumen, 300 ejecuciones mensuales de 10.000 tokens de entrada y 2.000 de salida representan 3 millones de entrada y 600.000 de salida antes de imágenes y reintentos. Poner topes por ejecución y por organización, registrar costes estimados y conciliarlos con el proveedor. [Supabase Pricing](https://supabase.com/pricing) · [Render Pricing](https://render.com/pricing) · [OpenAI Pricing](https://developers.openai.com/api/docs/pricing)
+**Presupuesto.** Supabase Pro parte de **25 USD al mes** según la tarifa consultada el 1 de diciembre de 2026. El presupuesto de operación incluye el servicio web, el worker, staging, dominio, correo y licencias de datos cuando correspondan. El presupuesto de IA cubre texto, imágenes y reintentos. [Supabase Pricing](https://supabase.com/pricing) · [Render Pricing](https://render.com/pricing) · [Estudio de modelos y consumo](docs/ESTUDIO-IA.md)
 
-Las decisiones de arranque con más impacto son el primer entregable y el canal de prueba. Voz en directo, canales públicos, datos deportivos de pago e integración de facturación pueden decidirse cuando el circuito privado funcione y se conozcan sus requisitos.
+Los primeros requisitos de validación son la fuente autorizada de encuentros, el formato de texto y tarjeta, el gasto medido y la entrega en una cuenta de prueba de Telegram. La publicación pública y las operaciones de Kunfupay se incorporan después del circuito privado.
 
 ## Pruebas y puesta en producción
 

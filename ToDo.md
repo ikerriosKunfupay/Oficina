@@ -1,6 +1,6 @@
 # ToDo
 
-Oficina convierte encargos y rutinas en entregas revisables. El objetivo del piloto es completar el recorrido desde una rutina hasta una publicación aprobada y confirmada en un canal privado de Telegram. El [plan de producto](PLAN.md) conserva la evidencia del vídeo, el alcance y las alternativas de diseño.
+Oficina convierte un único encargo o una rutina en una entrega revisable. El objetivo del piloto es que un encargo de encuentros produzca texto y tarjeta, pase revisión y llegue a los Mensajes guardados de Telegram del operador. El [plan de producto](PLAN.md) recoge los agentes, sus traspasos y el destino. El [estudio de IA](docs/ESTUDIO-IA.md) recoge tarifas, escenarios y la prueba pendiente.
 
 ## Qué está hecho en `dev`
 
@@ -30,32 +30,37 @@ Oficina convierte encargos y rutinas en entregas revisables. El objetivo del pil
 
 ### 2. Cerrar el alcance y preparar el entorno del piloto
 
-- [ ] Acordar el alcance del piloto y sus criterios de aceptación en [PLAN.md](PLAN.md#alcance-y-entregas). La propuesta es un informe breve de fútbol con una jornada ficticia. El lote con tablas e imágenes es la alternativa si hace falta ese formato desde el primer día.
-- [ ] Reunir ejemplos anonimizados de entregas y una jornada tipo. Acordar quién revisa, el canal privado de pruebas y sus horarios de publicación.
+- [x] Documentar el diseño de los once puestos, las reuniones, los traspasos versionados y las fuentes de datos. Confirmar que Metrika trabaja con encuentros y que Guardados requiere autorización de usuario. [Agentes y fuentes](PLAN.md#agentes-de-la-oficina-ampliada)
+- [x] Comparar tarifas oficiales de texto e imagen y dejar escenarios de consumo. [Estudio de IA](docs/ESTUDIO-IA.md)
+- [ ] Acordar el piloto de fútbol con texto y tarjeta de plantilla. Reunir ejemplos anonimizados y una jornada tipo. Fijar quién revisa, la cuenta de prueba de Guardados y el horario de la rutina.
+- [ ] Acordar con el responsable de Metrika una interfaz autorizada de solo lectura y validar con una muestra la cobertura de la liga, los campos, el uso editorial permitido y la procedencia. Preparar el mismo contrato con datos ficticios.
+- [ ] Comparar plantilla, GPT-6 Luna y Claude Haiku 5.5 en los casos del estudio. Medir exactitud, estilo, tiempo y coste por encargo. Confirmar el tope de IA antes de usar datos reales.
 - [ ] Decidir cómo mantener una base de pruebas accesible de forma estable. La cuota gratuita de Supabase impidió crear el segundo proyecto en el último intento. La preview actual utiliza el túnel temporal como solución de pruebas.
 - [ ] Elegir y validar un alojamiento continuo para el worker. Probar primero el simulador, el reinicio y la recuperación de encargos. Verificar que la cola avanza con el Mac apagado antes de habilitar una rutina real.
 - [ ] Ampliar CI a tipado, build, unitarias, migraciones, permisos SQL y Playwright. Verificar el aislamiento entre espacios y ejecutar las integraciones con proveedores simulados.
 
-### 3. Completar el recorrido hasta Telegram
+### 3. Completar el recorrido hasta Mensajes guardados
 
-- [ ] Hacer que la devolución al Editor produzca una nueva versión revisable. Conservar comentario, autor y versiones anteriores.
-- [ ] Añadir destino, calendario y registro de intentos. Vincular aprobación, versión exacta, canal y hora local. Cubrir reprogramación, cancelación y cambios de hora.
-- [ ] Integrar un bot en un canal privado de pruebas. Un encargo manual y otro de rutina deben generar una entrega aprobable desde el móvil. El worker debe enviar la versión autorizada a la hora indicada y guardar el `message_id` o un motivo de fallo visible.
-- [ ] Verificar dobles aprobaciones, workers simultáneos, reinicios y envío con resultado incierto. El operador necesita poder conciliar el resultado antes de reenviar.
+- [ ] Ejecutar desde un prompt manual o programado la cadena Buscador → Redacción y Diseño → Revisor con datos ficticios, fuentes y traspasos visibles. Conservar comentario, autor y versiones cuando se devuelva una entrega. Cambiar a Metrika tras autorizar el conector.
+- [ ] Añadir destino, calendario y registro de intentos. Vincular aprobación con versión exacta, destino y hora local. Cubrir reprogramación, cancelación y cambios de hora.
+- [ ] Probar una sesión MTProto de una cuenta de prueba para enviar al propio Guardados. Un encargo manual y uno de rutina deben producir una entrega aprobable desde el móvil y llegar como texto, imagen y referencia de Oficina. Guardar identificadores, mostrar errores y comprobar revocación.
+- [ ] Verificar dobles aprobaciones, workers simultáneos, reinicios y envío con resultado incierto. El operador puede conciliar el resultado antes de reenviar.
 
 ### 4. Preparar la operación en producción
 
 - [ ] Probar la instalación desde cero y la actualización desde el esquema desplegado. Ensayar copias y restauración en un entorno separado. Incluir los adjuntos cuando se introduzca Storage.
-- [ ] Completar una jornada de prueba con web, worker y Supabase. Verificar la revisión desde un móvil real, reintentos, reconexión y los permisos del operador y del lector. Registrar alertas de cola parada y de envíos pendientes de confirmación.
-- [ ] Acordar el presupuesto de alojamiento, fuentes e IA. Con el simulador como referencia, medir consumo y coste y fijar límites cuando el piloto use un modelo.
-- [ ] Promover a `main` las migraciones y la versión probadas. Separar credenciales y destinos por entorno. Arrancar con los envíos reales pausados, activar los canales de uno en uno y comprobar que el operador puede pausar, conciliar y reanudar. [Criterios de puesta en producción](PLAN.md#pruebas-y-puesta-en-producción)
+- [ ] Completar una jornada de prueba con web, worker y Supabase. Verificar la revisión desde un móvil real, reintentos, reconexión y permisos. Mostrar alertas de cola parada, presupuesto y envíos pendientes de confirmar.
+- [ ] Confirmar por separado coste de alojamiento y licencias. Registrar tokens, imágenes y costes por intento, agente y mes, con tope y conciliación del presupuesto de IA.
+- [ ] Promover a `main` las migraciones y la versión probadas. Separar credenciales y destinos por entorno. Arrancar con los envíos pausados y comprobar que el operador puede pausar, conciliar y reanudar. [Criterios de puesta en producción](PLAN.md#pruebas-y-puesta-en-producción)
 
 ### 5. Ampliar la jornada editorial y la supervisión
 
-- [ ] Añadir lotes, adjuntos, tablas, imágenes, enlaces y plantillas por canal. Verificar cobertura y condiciones de uso de las fuentes antes de publicar cifras externas.
-- [ ] Mostrar el trabajo del espacio en el plano y el panel móvil. El estado actual del plano sigue el encargo seleccionado. Añadir bandeja de aprobaciones, errores de despacho, antigüedad de sincronización y consumo cuando existan datos fiables.
+- [ ] Añadir lotes y formatos por canal. Probar el bot con un canal privado antes de habilitar publicaciones. La aprobación del canal y la entrega a Guardados son operaciones propias.
+- [ ] Incorporar al coordinador y al supervisor. Mostrar movimientos y traspasos en el plano, recados de cada agente, reuniones con acuerdos y responsables, alertas y coste por agente y jornada.
+- [ ] Incorporar Inspiración y su ayudante. Monitorizar nuevas referencias autorizadas, agrupar y deduplicar. Comprobar condiciones y permisos antes de considerar cualquier ingestión desde canales de Telegram.
+- [ ] Validar el acceso de Kunfupay para crear enlaces idempotentes a productos autorizados y acordar una fuente de ventas agregadas. Medir ventas por producto y periodo y usar el ranking para propuestas editoriales de productos similares.
 - [ ] Incorporar la configuración de departamentos, agentes, miembros, rutinas y destinos desde la interfaz según los flujos que se confirmen. Valorar la instalación como PWA y la actualización en tiempo real cuando la supervisión móvil lo requiera.
-- [ ] Confirmar el alcance de chat, voz, Redes, Soporte y Facturación antes de incorporarlos. Las integraciones con Kunfupay y KunfuApps se evalúan cuando exista un flujo concreto con entradas, permisos y resultados definidos.
+- [ ] Confirmar el alcance de chat, voz, Redes, Soporte y Facturación antes de incorporarlos.
 
 ## Cómo retomar y actualizar este archivo
 
@@ -69,7 +74,7 @@ Oficina convierte encargos y rutinas en entregas revisables. El objetivo del pil
 
 Este bloque se genera con `pnpm docs:sync`.
 
-- Huella del repositorio `de0582d35aaf`.
+- Huella del repositorio `057edce6a427`.
 - Migraciones de Supabase versionadas **6**.
 - Última migración [20261201122657_editorial_routines.sql](supabase/migrations/20261201122657_editorial_routines.sql).
 
