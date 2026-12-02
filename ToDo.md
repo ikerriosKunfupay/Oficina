@@ -17,7 +17,7 @@ Oficina convierte encargos y rutinas en entregas revisables. El objetivo del pil
 
 | Entorno | Qué está disponible |
 | --- | --- |
-| [Production](https://oficina-murex.vercel.app) | Vercel publicó `main` en `f1a7396`. `/login` responde y el panel exige sesión. Supabase remoto tiene las cinco migraciones de esa versión, un espacio y tres agentes. Hay cero usuarios de Auth y cero operadores. |
+| [Production](https://oficina-murex.vercel.app) | Vercel publicó `main` en `f1a7396`. Supabase remoto tiene las cinco migraciones de esa versión, un espacio y tres agentes. Se verificó el inicio de sesión del primer operador, el acceso a Mesa editorial y la opción de crear encargos. |
 | [Preview de `dev`](https://oficina-git-dev-ikerrios-3912s-projects.vercel.app) | Preview protegida por Vercel con Supabase local y datos ficticios. Se verificaron el inicio de sesión y los tres puestos tras renovar el túnel. Depende de Supabase y del túnel temporal de Cloudflare en el Mac. Si Cloudflare retira el túnel, hay que renovar la conexión de Preview y verificar el inicio de sesión otra vez. |
 | [Localhost](http://127.0.0.1:3000) | La [guía de arranque](docs/GUIA-PERSONAS.md#desarrollo-local) explica cómo iniciar Supabase, la web y el worker de prueba. |
 
@@ -25,7 +25,7 @@ Oficina convierte encargos y rutinas en entregas revisables. El objetivo del pil
 
 ### 1. Abrir la oficina de producción al primer operador
 
-- [ ] Acordar la identidad del primer operador, crear su acceso en Supabase Auth y asignarlo al espacio con rol `operator`. La cuenta debe acceder al plano desde el dominio de Production y ver los tres puestos con sus permisos.
+- [x] Crear la primera cuenta en Supabase Auth, asignarla a Mesa editorial con rol `operator` y verificar el inicio de sesión, los tres puestos y el acceso a la creación de encargos desde Production.
 - [ ] Documentar el alta y la recuperación de acceso. Comprobar que una cuenta sin membresía queda fuera de los datos del espacio.
 
 ### 2. Cerrar el alcance y preparar el entorno del piloto
